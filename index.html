@@ -176,6 +176,8 @@ h1{font-size:21px;line-height:1.05}
 .mo[data-k^=house][data-a=atk]>svg{animation:aQue calc(1.05s/var(--sp,1))}.mo[data-k^=house][data-a=atk] .g4h{animation:gThr calc(1.05s/var(--sp,1))}@keyframes gThr{32%{transform:rotate(-34deg) translateY(-14px)}52%,76%{transform:rotate(46deg) translate(26px,-6px) scale(1.2)}}.mo[data-k^=house][data-a=atk] .whl{animation-duration:.7s}
 .mo[data-k^=house][data-a=hit]>svg{animation:hRai .8s}.mo[data-k^=house][data-a=hit] .hd{animation:popH .8s}
 .mo[data-k^=house][data-a=taunt]>svg{animation:tQue 1.9s}.mo[data-k^=house][data-a=taunt] .hd{animation:tQu2 .38s 5}.mo[data-k^=house][data-a=taunt] .whl{animation-duration:1.6s}
+#devb{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:5px;border-radius:16px;background:#0a0710e8;border:1px solid #7ee0ff}body:has(#devb:not([hidden])){padding-bottom:84px}#devb[hidden],#dev[hidden]{display:none}#devb button{font-size:14px;padding:4px 14px;border-radius:11px;color:#c8f4ff;white-space:nowrap}#devm{background:#1f6fb0}
+#dev{z-index:21}#dev h3{margin:16px 0 6px}#dev .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#dev .g button{border:1px solid #ffffff50;border-radius:11px;font-size:14px;padding:6px 3px;min-height:46px;line-height:1.25;word-break:keep-all}#dev .g button[aria-pressed=true]{background:var(--ivory);color:var(--ink)}#dev .g button:disabled{opacity:.4}
 /* 공격이 테이블에 닿는 효과 */
 .hands{position:relative}.afx{position:absolute;inset:-8% 0;width:100%;height:116%;pointer-events:none;z-index:3;overflow:visible}
 .afx *{transform-box:fill-box;transform-origin:50% 50%}.afx .c1{animation:sl .5s both}.afx .c2{animation:sl .32s .1s both}.afx .c3{animation:sl .32s .22s both}
@@ -509,7 +511,10 @@ body.inLobby{overflow:hidden}
   <div class="seg" id="speed" role="group" aria-label="패 나누는 속도"><span>패 나누는 속도</span><button data-v="1">1x</button><button data-v="1.25">1.25x</button><button data-v="2">2x</button></div>
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <div class="ends"><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 2.1</button>
 </div></div>
+<div id="devb" hidden><button id="devm">개발자 메뉴</button><button id="devx">나가기</button></div>
+<div class="sheet" id="dev" role="dialog" aria-modal="true" aria-labelledby="devt" hidden><div><header><h2 id="devt">개발자 모드</h2><button id="devc">닫기</button></header><div id="devIn"></div></div></div>
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt" hidden><div id="box"></div></div>
 <div id="sq" role="dialog" aria-modal="true" aria-labelledby="sqt" hidden>
   <h2 id="sqt"></h2><p id="sqi"></p>
@@ -721,7 +726,9 @@ $('slot').append($('roads'));
 
 const total=()=>S.stack.reduce((a,x)=>a+x[1],0);
 const bets=()=>S.stack.reduce((o,[k,v])=>(o[k]=(o[k]||0)+v,o),{});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* dev: 개발자 모드로 들어오기 전의 진짜 기록. 있으면 아무것도 저장하지 않음 */
+let dev='',devSong='';
+const save=()=>{if(dev)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const say=(t,good,sub)=>{const m=$('msg');m.textContent=t;m.className=good?'good':'';if(sub){const e=document.createElement('small');e.textContent=sub;m.append(e)}};
 
 $('bets').innerHTML=SPOTS.map(([k,n,o])=>`<button class="spot${k[1]?' pair':''}" data-k="${k}" id="s${k}"><strong>${n}</strong><small>${o}</small><em hidden></em></button>`).join('');
@@ -825,7 +832,7 @@ end:['music/end.mp3',0],demon:['music/demon.mp3',168.2576],angel:['music/angel.m
 const buf={};let syn='',src=null;
 const songBuf=id=>buf[id]||(buf[id]=fetch(SONGS[id][0]).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(d=>new Promise((ok,no)=>A.decodeAudioData(d,ok,no))));
 function track(){
-  if(!A||!S)return;const id=fin?'end':over?'over':place!=='fight'?'lobby':easy()?'bal':boss().t===2?boss().k:'m_'+boss().k;if(id===song)return;
+  if(!A||!S)return;const id=dev&&devSong?devSong:fin?'end':over?'over':place!=='fight'?'lobby':easy()?'bal':boss().t===2?boss().k:'m_'+boss().k;if(id===song)return;
   for(const k in buf)if(k!==id)delete buf[k];
   if(mo){const old=mo,o=src;old.gain.setTargetAtTime(0,A.currentTime,over||fin?.02:.25);setTimeout(()=>{try{o?.stop()}catch{}old.disconnect()},2000)}
   const g=mo=A.createGain();g.connect(mu);song=id;syn='';src=null;
@@ -2087,8 +2094,54 @@ $('coach').onclick=e=>{
 $('speed').onclick=e=>{const t=e.target.closest('button');if(t){S.speed=+t.dataset.v;save();draw()}};
 $('reset').onclick=()=>{if(busy)return;if(Date.now()-arm<3000){arm=0;$('reset').textContent='처음부터 다시';shut();restart();return}
   arm=Date.now();$('reset').textContent='한 번 더 누르면 초기화';setTimeout(()=>$('reset').textContent='처음부터 다시',3000)};
+/* --- 개발자 모드 --- 설정의 버전 글자를 다섯 번 누르면 열림. 카드와 확률은 그대로 */
+let dvNg=0,dvN=0,dvT=0;
+const devOpen=()=>{if(busy)return;devDraw();$('dev').hidden=false;$('dev').querySelector('div').scrollTop=0};
+function devDraw(){
+  const f=place==='fight'&&!easy(),b=(a,t,on,off)=>`<button data-go="${a}" ${on?'aria-pressed="true"':''} ${off?'disabled':''}>${t}</button>`,sn=k=>FAM[k][0];
+  $('devIn').innerHTML=`<p style="margin:0">여기서 하는 건 저장되지 않아요. 나가면 원래 기록으로 돌아가요.</p>
+<h3>회차 (체력이 달라져요)</h3><div class="g">${[0,1,2,3,4].map(n=>b('ng,'+n,n+1+'회차',n===dvNg)).join('')}</div>
+<h3>직업</h3><div class="g">${Object.keys(JOB).map(c=>b('job,'+c,JOB[c][0],c===(S.cls||'warrior'))).join('')}</div>
+<h3>지금 싸움에서</h3><div class="g">${b('hp1','보스 체력 1로',0,!f)}${b('kill','보스 쓰러뜨리기',0,!f)}${b('money','돈 +100만원',0,!f)}${b('ult','궁극기 채우기',0,!f)}${b('rel','유물 모두 받기',0,!f)}${b('lose','져서 패배하기',0,!f)}</div>
+${f?`<h3>${boss().name} 스킬 바로 걸기</h3><div class="g">${acts(boss()).map(x=>b('sk,'+x,SK[x][0])).join('')}</div>`:''}
+<h3>장면 보기</h3><div class="g">${b('sc,pro','처음 이야기')}${b('sc,rel','유물 고르기')}${b('sc,ev0','떠돌이 상인')}${b('sc,ev1','보물 상자')}${b('sc,ev2','수상한 제단')}${b('sc,end','일반 엔딩')}${b('sc,tru','진짜 엔딩')}</div>
+${[...KINDS,'house'].map(k=>`<h3>${sn(k)}${NEW2[k]?` (${NEW2[k]}회차부터)`:''}</h3><div class="g">${(k==='house'?[2]:[0,1,2]).map(t=>b(`mo,${k},${t}`,FAM[k][1][t])).join('')}</div>`).join('')}
+<h3>노래만 듣기</h3><div class="g">${b('so,','끄기 (원래대로)',!devSong)}${KINDS.map(k=>b('so,m_'+k,sn(k)+' 작은·중간',devSong==='m_'+k)+b('so,'+k,sn(k)+' 큰 보스',devSong===k)).join('')}${b('so,house','카지노의 주인',devSong==='house')}${b('so,lobby','로비',devSong==='lobby')}${b('so,over','패배',devSong==='over')}${b('so,end','엔딩',devSong==='end')}</div>`;
+}
+/* 원하는 싸움이나 장면으로 이동. 떠 있던 화면은 모두 정리 */
+function devGo(k,t,o={}){
+  clearTimeout(boomT);clearTimeout(taleT);fallT.forEach(clearTimeout);fallT=[];fallA.forEach(a=>a.cancel());fallA=[];over=fin=false;
+  for(const i of ['ov','boom','tale','fall','sq','job','rs','set','shop','book','dev'])$(i).hidden=true;$('tale').innerHTML='';$('fall').className='';
+  if(easy())swap('normal');const ng=k==='house'?Math.max(3,dvNg):dvNg,rest=mix(pool(ng).filter(x=>x!==k)).slice(0,4),c=S.cls||'warrior',b=k==='house'?12:(o.r??1)*3+t;
+  Object.assign(S,game('normal'),{ng,cls:c,wp:S.wp,ar:S.ar,gear:S.gear,rel:S.rel,pro:true,step:3,tut:true});
+  if(k!=='house')rest[b/3|0]=k;S.line=setLine(rest.slice(0,4)).concat(ng>=3?['house']:[]);S.relN=o.relN??3;S.evn=o.evn??3;setBoss(b,o.bal??2000000);if(o.hp!==undefined)S.hp=o.hp;S.evs=o.evs||[0,1,2];
+  monKey='';campKey='';tip='';clearHands();place='lobby';drawRoads();
+}
+$('ver').onclick=()=>{if(busy)return;clearTimeout(dvT);dvT=setTimeout(()=>dvN=0,1500);if(++dvN<5)return;dvN=0;shut();if(!dev){dev=JSON.stringify(S);dvNg=Math.min(4,S.ng||0);$('devb').hidden=false}devOpen()};
+$('devm').onclick=devOpen;$('devc').onclick=()=>$('dev').hidden=true;$('devx').onclick=()=>location.reload();
+$('devIn').onclick=e=>{
+  const q=e.target.closest('[data-go]')?.dataset.go;if(!q||busy)return;const [a,x,y]=q.split(','),done=m=>{$('dev').hidden=true;draw();if(m)say('흥, 개발자가 왔군.',false,m)};
+  if(a==='ng'){dvNg=+x;return devDraw()}
+  if(a==='so'){devSong=x;if(A)track();return devDraw()}
+  if(a==='job'){S.cls=x;S.uon=false;campKey='';draw();return devDraw()}
+  if(a==='mo'){devSong='';devGo(x,+y);return toFight('normal')}
+  if(a==='hp1'){S.hp=1;return done('체력을 1로 만들었어요. 한 번만 이기면 돼요')}
+  if(a==='kill'){S.hp=0;done();return check()}
+  if(a==='money'){S.bal+=1e6;return done('100만원을 받았어요')}
+  if(a==='ult'){S.uon=false;S.ult=100;return done('궁극기가 가득 찼어요')}
+  if(a==='rel'){S.rel=Object.keys(REL);return done('유물 12개를 모두 받았어요')}
+  if(a==='lose'){S.stack=[];S.bal=0;done();return check()}
+  if(a==='sk'){S.eff={id:x,left:SK[x][2]};if(x==='quake'||x==='grip')S.eff.ban='P';if(x==='rush')S.eff.tm=has('clock')?40:20;done();act('cast');snd(castSnd);return say(skq(x),false,`${SK[x][0]}! ${effText(S.eff)}`)}
+  if(a==='sc'){
+    devSong='';if(x==='pro'){devGo('orc',0);return prologue(()=>toLobby())}
+    if(x==='tru')devGo('house',2,{hp:0});else if(x==='end')devGo('undead',2,{r:3,hp:0});else devGo('orc',2,{r:0,hp:0,relN:x==='rel'?0:1,evn:x==='rel'?1:0,evs:[+x[2]||0,1,2]});
+    if(x==='end'&&S.ng>=3){S.ng=2;S.line.length=12;S.hp=0}
+    place='fight';$('lobby').hidden=true;document.body.classList.remove('inLobby');draw();if(A)track();
+    x==='rel'?relic(1):x[0]==='e'&&x!=='end'?happen(1):check();
+  }
+};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>S);
+hot?.snapshot?.(()=>dev?JSON.parse(dev):S);
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
