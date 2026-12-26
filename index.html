@@ -155,6 +155,28 @@ h1{font-size:21px;line-height:1.05}
 .mo[data-k^=vamp][data-a=atk]>svg{animation:aVam calc(1s/var(--sp,1))}@keyframes aVam{18%{transform:translateY(-16px) scale(.9);opacity:1}30%{transform:translate(34px,-20px) scale(.7);opacity:0}44%{transform:translate(-22px,0) scale(1.1);opacity:0}54%{transform:translateY(20px) scale(1.42);opacity:1}76%{transform:translateY(14px) scale(1.3)}}
 .mo[data-k=vamp1][data-a=atk] .wp{animation:wRai calc(1s/var(--sp,1))}
 .mo[data-k=vamp2][data-a=atk]>svg{animation:aVq calc(1.05s/var(--sp,1))}@keyframes aVq{28%{transform:translateY(-14px) scale(.96) rotate(3deg)}52%{transform:translateY(12px) scale(1.3) rotate(-4deg)}76%{transform:translateY(8px) scale(1.22) rotate(-3deg)}}
+.lid,.vgl,.vmo,.vcl,.vsw{opacity:0}.vj{opacity:0}.vcl path{fill:#ff2a4ad0;stroke:#fff;stroke-width:4}
+:is(#camp,#tale) .blk :is(.vau,.vj,.vqb,.lid,.vgl,.vmo,.vcl,.vsw),:is(#camp,#tale) .gl :is(.vau,.vsw){display:none}
+.mo .vh{transform-origin:350px 360px;animation:vh 4.4s ease-in-out infinite}@keyframes vh{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(4deg) translate(3px,-3px)}}
+.mo .vhd{transform-origin:545px 352px;animation:vhd 5.8s ease-in-out infinite}@keyframes vhd{0%,100%{transform:rotate(-1.4deg)}30%{transform:rotate(1.2deg) translateY(-2px)}65%{transform:rotate(.2deg) translateY(1px)}}
+.mo .vhn{transform-origin:348px 584px;animation:vhn 3.6s ease-in-out infinite}@keyframes vhn{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(5deg) translateY(-3px)}}
+.mo .vfi{transform-origin:146px 522px;animation:vfi 3.6s ease-in-out infinite}@keyframes vfi{0%,52%,100%{transform:none}62%{transform:rotate(17deg)}70%{transform:rotate(2deg)}80%{transform:rotate(17deg)}90%{transform:none}}
+.mo .lid{animation:vbl 5.2s infinite}@keyframes vbl{0%,42%,45.5%,90%,93%,100%{opacity:0}43%,44.8%,91%,92.4%{opacity:1}}
+.mo .vau{transform-origin:500px 400px;animation:vau 3.4s ease-in-out infinite}@keyframes vau{0%,100%{opacity:.35;transform:scale(.94)}50%{opacity:.85;transform:scale(1.05)}}.mo .vj{animation:vj 2.6s ease-in-out infinite}@keyframes vj{0%,60%,100%{opacity:0}78%{opacity:.75}}
+.mo[data-a=atk] .vgl,.mo[data-a=cast] .vgl,.mo[data-a=taunt] .vgl{animation:vgl 1.1s ease-out}@keyframes vgl{20%,70%{opacity:1}}.mo[data-a=taunt] .vgl{animation-duration:1.9s}
+.mo[data-a=atk] .vmo{animation:vgl calc(1.05s/var(--sp,1))}.mo[data-a=taunt] .vmo{animation:vmo 1.9s}@keyframes vmo{12%,32%,50%,68%{opacity:1}22%,41%,59%,80%{opacity:0}}
+.mo[data-a=atk] .vhn{animation:vhA calc(1.05s/var(--sp,1))}@keyframes vhA{26%{transform:rotate(-20deg) translate(26px,-34px)}48%{transform:rotate(26deg) translate(-46px,20px) scale(1.35)}76%{transform:rotate(16deg) translate(-26px,12px) scale(1.2)}}
+.mo[data-a=atk] .vhd{animation:vdA calc(1.05s/var(--sp,1))}@keyframes vdA{26%{transform:rotate(-5deg) translateY(-6px)}50%,76%{transform:rotate(5deg) translate(-6px,8px) scale(1.03)}}.mo[data-a=atk] .vh,.mo[data-a=hit] .vh{animation:vhF 1s ease-out}@keyframes vhF{25%{transform:rotate(-9deg)}52%{transform:rotate(15deg)}78%{transform:rotate(5deg)}}
+.mo[data-a=atk] .vcl path{animation:vcl calc(1.05s/var(--sp,1)) both}.mo[data-a=atk] .vcl{opacity:1}.vcl path{transform-origin:80px 60px;opacity:0}@keyframes vcl{0%,42%{opacity:0;transform:scale(.1)}50%{opacity:1;transform:scale(1.05)}66%{opacity:.9;transform:scale(1.08)}86%,100%{opacity:0;transform:scale(1.12)}}
+.mo[data-a=hit] .lid{animation:none;opacity:1}.mo[data-a=hit] .vhd{animation:vdH .83s}@keyframes vdH{18%{transform:rotate(9deg) translate(10px,4px)}50%{transform:rotate(6deg)}}.mo[data-a=hit] .vhn{animation:vhH .83s}@keyframes vhH{20%{transform:rotate(24deg) translateY(-24px)}55%{transform:rotate(-6deg)}}
+.mo[data-a=taunt] .vfi{animation:vfT .42s 4}@keyframes vfT{45%{transform:rotate(26deg)}}.mo[data-a=taunt] .vhn{animation:vhT 1.9s}@keyframes vhT{22%,80%{transform:rotate(9deg) translate(-10px,-18px) scale(1.08)}}.mo[data-a=taunt] .vhd{animation:vdT 1.9s}@keyframes vdT{22%{transform:rotate(-5deg)}40%,80%{transform:rotate(4.5deg) translateY(-3px)}}
+.mo[data-a=cast] .vhn{animation:vhC 1s}@keyframes vhC{30%,75%{transform:rotate(14deg) translateY(-34px) scale(1.1)}}.mo[data-a=cast] .vau{animation:vaC 1s}@keyframes vaC{40%{opacity:1;transform:scale(1.35)}}
+/* 박쥐 떼로 모였다가 나타나고, 쓰러지면 박쥐가 되어 흩어짐 */
+.mo[data-k=vamp2][data-a=in]>svg,.mo[data-k=vamp2][data-a=die]>svg{animation:none}
+.mo[data-k=vamp2][data-a=in] :is(.pic,.vau){animation:vIn .85s both}@keyframes vIn{0%,45%{opacity:0}100%{opacity:1}}
+.mo[data-k=vamp2]:is([data-a=in],[data-a=die]) .vsw{opacity:1}.vsw path{transform-origin:120px 100px}
+.mo[data-k=vamp2][data-a=in] .vsw path{animation:vsw .85s reverse both}.mo[data-k=vamp2][data-a=die] .vsw path{animation:vsw 1.3s both}@keyframes vsw{0%{transform:scale(.2);opacity:0}18%{transform:scale(1.2);opacity:1}40%{transform:translate(calc(var(--x)*.3),calc(var(--y)*.3)) scaleX(.6)}60%{transform:translate(calc(var(--x)*.55),calc(var(--y)*.6)) scaleX(1.1)}80%{transform:translate(calc(var(--x)*.8),calc(var(--y)*.8)) scaleX(.6);opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+.mo[data-k=vamp2][data-a=die] .body>g>:not(.vsw){animation:vDie .7s both}@keyframes vDie{20%{opacity:1}100%{opacity:0}}
 .mo[data-k^=vamp][data-a=hit]>svg{animation:hRai .75s}.mo[data-k=vamp0][data-a=hit]>svg{animation:hGob .8s;transform-origin:50% 60%}
 .mo[data-k^=vamp][data-a=taunt]>svg{animation:tRai 1.8s}.mo[data-k=vamp0][data-a=taunt]>svg{animation:tImp .85s 2;transform-origin:50% 60%}.mo[data-k=vamp2][data-a=taunt]>svg{animation:tVq 1.9s ease-in-out}@keyframes tVq{25%{transform:rotate(-4deg) translateY(-8px) scale(1.07)}50%{transform:rotate(3deg) translateY(-6px) scale(1.08)}78%{transform:rotate(-3deg) translateY(-8px) scale(1.07)}}
 /* 심해: 물결처럼 / 입을 벌리고 덮침 / 촉수를 들고 흔들기 */
@@ -176,7 +198,7 @@ h1{font-size:21px;line-height:1.05}
 .mo[data-k^=house][data-a=atk]>svg{animation:aQue calc(1.05s/var(--sp,1))}.mo[data-k^=house][data-a=atk] .g4h{animation:gThr calc(1.05s/var(--sp,1))}@keyframes gThr{32%{transform:rotate(-34deg) translateY(-14px)}52%,76%{transform:rotate(46deg) translate(26px,-6px) scale(1.2)}}.mo[data-k^=house][data-a=atk] .whl{animation-duration:.7s}
 .mo[data-k^=house][data-a=hit]>svg{animation:hRai .8s}.mo[data-k^=house][data-a=hit] .hd{animation:popH .8s}
 .mo[data-k^=house][data-a=taunt]>svg{animation:tQue 1.9s}.mo[data-k^=house][data-a=taunt] .hd{animation:tQu2 .38s 5}.mo[data-k^=house][data-a=taunt] .whl{animation-duration:1.6s}
-#devb{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:5px;border-radius:16px;background:#0a0710e8;border:1px solid #7ee0ff}body:has(#devb:not([hidden])){padding-bottom:84px}#devb[hidden],#dev[hidden]{display:none}#devb button{font-size:14px;padding:4px 14px;border-radius:11px;color:#c8f4ff;white-space:nowrap}#devm{background:#1f6fb0}
+#devb{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:5px;border-radius:16px;background:#0a0710e8;border:1px solid #7ee0ff}body:has(#devb:not([hidden])){padding-bottom:84px}#devb[hidden],#dev[hidden]{display:none}body.inLobby #devb{bottom:auto;top:calc(env(safe-area-inset-top) + 118px)}body.inLobby:has(#ov:not([hidden])) #devb{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}#devb button{font-size:14px;padding:4px 14px;border-radius:11px;color:#c8f4ff;white-space:nowrap}#devm{background:#1f6fb0}
 #dev{z-index:21}#dev h3{margin:16px 0 6px}#dev .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#dev .g button{border:1px solid #ffffff50;border-radius:11px;font-size:14px;padding:6px 3px;min-height:46px;line-height:1.25;word-break:keep-all}#dev .g button[aria-pressed=true]{background:var(--ivory);color:var(--ink)}#dev .g button:disabled{opacity:.4}
 /* 공격이 테이블에 닿는 효과 */
 .hands{position:relative}.afx{position:absolute;inset:-8% 0;width:100%;height:116%;pointer-events:none;z-index:3;overflow:visible}
@@ -511,7 +533,7 @@ body.inLobby{overflow:hidden}
   <div class="seg" id="speed" role="group" aria-label="패 나누는 속도"><span>패 나누는 속도</span><button data-v="1">1x</button><button data-v="1.25">1.25x</button><button data-v="2">2x</button></div>
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <div class="ends"><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 2.1</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 2.2</button>
 </div></div>
 <div id="devb" hidden><button id="devm">개발자 메뉴</button><button id="devx">나가기</button></div>
 <div class="sheet" id="dev" role="dialog" aria-modal="true" aria-labelledby="devt" hidden><div><header><h2 id="devt">개발자 모드</h2><button id="devc">닫기</button></header><div id="devIn"></div></div></div>
@@ -1126,10 +1148,22 @@ ${mir('<path d="M50 178C48 150 66 134 96 136L92 162C74 160 60 166 50 178Z" fill=
 ${mir('<path d="M92 80C98 74 108 76 114 84C108 92 98 90 92 80Z" fill="#2a0a18"/><g class="en"><circle class="glow" cx="104" cy="83" r="5" fill="#ff2a4a"/><circle cx="103" cy="81" r="1.600" fill="#fff"/></g><path class="eh" d="M95 82H112" stroke="#ff2a4a" stroke-width="3"/><path d="M88 72C96 66 108 70 116 80" stroke="#2a1420" stroke-width="4" fill="none"/><path d="M92 96L102 112" stroke="#8a7894" stroke-width="2"/>')}
 <path d="M120 84L115 102H124" stroke="#8a7894" stroke-width="2" fill="none"/><path d="M106 112C114 108 126 108 134 112C130 120 110 120 106 112Z" fill="#5a0a1e"/><path d="M108 112L111 122L115 112ZM132 112L129 122L125 112Z" fill="#fff"/>
 <path d="M80 80C76 44 94 22 120 22C146 22 164 44 160 80L150 66L138 62L120 78L102 62L90 66Z" fill="url(#g1)"/><path d="M120 22C146 22 164 44 160 80L150 66L138 62L120 78Z" fill="#05060c" opacity=".4"/><path d="M116 24L120 8L124 24L126 66L120 76L114 66Z" fill="url(#g2)"/>${mir('<path d="M84 56C66 50 48 28 50 -2C58 10 66 14 74 14C76 26 84 32 98 34Z" fill="#8a0f2a"/><path d="M84 56C70 44 58 26 52 4M90 46C82 38 78 28 74 16" stroke="#ff5a72" stroke-width="2" fill="none"/>')}</g>`;
-  /* 여왕: 받은 그림을 오려서 씀. 어두운 그림자용은 따로 */
-  return `<g class="vqb">${[[22,34,.17],[206,20,.15],[222,92,.12]].map(([x,y,z],i)=>`<g transform="translate(${x} ${y}) scale(${z}) translate(-120 -100)"><path class="bf${i}" d="M120 90L132 78L134 92C160 60 200 56 236 76C222 82 214 92 214 108C198 98 184 102 176 116C160 106 144 112 134 130L120 146L106 130C96 112 80 106 64 116C56 102 42 98 26 108C26 92 18 82 4 76C40 56 80 60 106 92L108 78Z" fill="#3a0c28"/></g>`).join('')}</g>
-<image class="pic" href="img/vq.webp" x="-10" y="-2" width="263" height="224"/><image class="sil" href="img/vqs.webp" x="-10" y="-2" width="263" height="224"/>
-<g class="en qe"><path class="glow" d="M130 71C135 64 144 62 150 64C148 71 138 74 130 71Z" fill="#ff2a4a"/><path class="glow" d="M165 62C168 56 176 54 182 55C181 62 172 65 165 62Z" fill="#ff2a4a"/></g>`;
+  /* 여왕: 받은 그림을 머리카락, 몸, 머리, 손, 손가락으로 나눠 따로 움직임. 좌표는 원본 그림 픽셀 */
+  const bt='M120 90L132 78L134 92C160 60 200 56 236 76C222 82 214 92 214 108C198 98 184 102 176 116C160 106 144 112 134 130L120 146L106 130C96 112 80 106 64 116C56 102 42 98 26 108C26 92 18 82 4 76C40 56 80 60 106 92L108 78Z',
+  lid=(d,c,l)=>`<path d="${d}" fill="${c}"/><path d="${l}" fill="none" stroke="#1c0814" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g transform="translate(-10 -2) scale(.30346)"><ellipse class="vau" cx="500" cy="400" rx="400" ry="330" fill="url(#g1)"/>
+<g class="vqb">${[[60,100,.5],[790,40,.46],[800,330,.38]].map(([x,y,z],i)=>`<g transform="translate(${x} ${y}) scale(${z}) translate(-120 -100)"><path class="bf${i}" d="${bt}" fill="#3a0c28"/></g>`).join('')}</g>
+<g class="vh"><image class="pic" href="img/vq1.webp" x="5" y="317" width="792" height="421"/></g><image class="pic" href="img/vq2.webp" x="149" y="299" width="715" height="439"/>
+<path class="vj" d="M597 396L624 424L615 446L588 420Z" fill="#ff8a9a"/>
+<g class="vhd"><image class="pic" href="img/vq3.webp" x="288" y="3" width="438" height="446"/>
+<g class="lid">${lid('M444 234C456 218 476 206 502 205C518 205 528 209 531 215C526 228 505 239 478 245C462 246 450 242 444 234Z','#dfa3b8','M441 233C462 246 500 243 529 217M449 236L440 246M462 241L456 252')}${lid('M571 208C576 194 592 183 612 178C628 175 640 177 645 181C642 194 628 207 604 214C588 217 576 215 571 208Z','#cf8fab','M571 209C592 220 628 210 644 183M640 189L651 194M632 199L642 206')}</g>
+<g class="vgl"><ellipse cx="495" cy="228" rx="46" ry="24" fill="url(#g2)"/><ellipse cx="599" cy="203" rx="42" ry="23" fill="url(#g2)"/><circle cx="495" cy="227" r="6" fill="#fff0e8"/><circle cx="598" cy="203" r="6" fill="#fff0e8"/></g>
+<g class="vmo"><path d="M539 283C552 276 562 268 574 270C582 268 588 270 594 271C590 294 578 308 562 307C549 305 542 294 539 283Z" fill="#4a0618"/><path d="M553 296C562 288 576 287 585 291C580 303 572 308 562 307C558 306 555 302 553 296Z" fill="#c23a5c"/><path d="M549 279L554 295L560 275ZM578 270L584 287L588 270Z" fill="#fff"/><path d="M539 283C552 276 562 268 574 270C582 268 588 270 594 271" fill="none" stroke="#b02a50" stroke-width="5" stroke-linecap="round"/></g></g>
+<g class="vhn"><image class="pic" href="img/vq4.webp" x="108" y="486" width="249" height="152"/><g class="vfi"><image class="pic" href="img/vq5.webp" x="83" y="458" width="78" height="75"/></g></g>
+<g class="vcl"><path d="M120 60C330 130 560 330 700 640C520 400 330 220 120 60Z"/><path d="M30 190C230 260 430 440 550 700C400 500 230 330 30 190Z"/><path d="M250 -20C450 50 680 240 830 520C650 300 460 130 250 -20Z"/></g>
+<g class="vsw">${Array.from({length:14},(_,i)=>{const a=i*.449+.2,d=300+i%4*70;return `<g transform="translate(${430+Math.cos(a*2)*120} ${360+Math.sin(a*3)*170}) scale(${.55+i%3*.22}) translate(-120 -100)"><path d="${bt}" fill="#8a1a4a" stroke="#ff6a92" stroke-width="4" style="--x:${Math.round(Math.cos(a)*d*2)}px;--y:${Math.round(Math.sin(a)*d*1.5-150)}px"/></g>`}).join('')}</g>
+<image class="sil" href="img/vqs.webp" width="867" height="738"/>
+<g class="en qe"><path class="glow" d="M462 240C478 217 508 210 528 217C521 240 488 250 462 240Z" fill="#ff2a4a"/><path class="glow" d="M577 210C587 190 613 184 634 187C630 210 600 220 577 210Z" fill="#ff2a4a"/></g></g><defs><radialGradient id="g1"><stop stop-color="#ff2a5a" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a5a" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop stop-color="#ffd0c8"/><stop offset=".3" stop-color="#ff2a3a" stop-opacity=".95"/><stop offset="1" stop-color="#ff1a3a" stop-opacity="0"/></radialGradient></defs>`;
 },
 deep(t){
   if(t===0)return `<defs>${grad('g1','#5a8ab0','#264a72','#0a1a34')}${grad('g2','#7ad0d8','#2f7a94','#0f3048')}</defs>
@@ -1827,7 +1861,7 @@ function enterLand(){
 }
 function entrance(){
   const o=boss(),e=$('boom');track();
-  e.innerHTML=(`<div class="bg">${sceneSvg(o.k)}</div><div class="who">${monSvg(o.k,o.t)}<p>${o.r===4?'마지막 판':o.r+1+'지역'} · ${LAND[o.k]}</p><h2>${o.name}</h2><q>${intro()}</q></div>`).replace(/(id="|url\(#)(g\d|k\d+|skyG)\b/g,'$1$2b');
+  e.innerHTML=(`<div class="bg">${sceneSvg(o.k)}</div><div class="who mo" data-k="${o.k+o.t}" data-a="idle">${monSvg(o.k,o.t)}<p>${o.r===4?'마지막 판':o.r+1+'지역'} · ${LAND[o.k]}</p><h2>${o.name}</h2><q>${intro()}</q></div>`).replace(/(id="|url\(#)(g\d|k\d+|skyG)\b/g,'$1$2b');
   e.hidden=false;snd(roarSnd,.55);snd(hurtSnd,.8);snd(roarSnd,1.3);clearTimeout(boomT);const end=()=>{clearTimeout(boomT);e.hidden=true;act('in')};boomT=setTimeout(end,3600);e.onclick=end;
 }
 /* --- 직업 캐릭터 --- */
