@@ -1,6 +1,6 @@
 /* 한 번 연 뒤에는 인터넷이 없어도 열리게 함. 노래나 그림을 고치면 숫자를 올리세요 */
-const CACHE='monster-baccarat-ba51ab66';
-const FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','logo.jpg','music/lobby.mp3','img/vq1.webp','img/vq2.webp','img/vq3.webp','img/vq4.webp','img/vq5.webp','img/vqs.webp'];
+const CACHE='monster-baccarat-bb067cad';
+const FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','logo.jpg','music/lobby.mp3','img/vq1.webp','img/hab.webp','img/haf.webp','img/hah.webp','img/hcb.webp','img/hcf.webp','img/hch.webp','img/hcw.webp','img/hgb.webp','img/hgf.webp','img/hgh.webp','img/hgw.webp','img/hlb.webp','img/hlh.webp','img/hlw.webp','img/hmb.webp','img/hmf.webp','img/hmh.webp','img/hmp.webp','img/hmw.webp','img/hwb.webp','img/hwh.webp','img/hww.webp','img/vq2.webp','img/vq3.webp','img/vq4.webp','img/vq5.webp','img/vqs.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('monster-baccarat-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
