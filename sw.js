@@ -1,0 +1,13 @@
+/* 한 번 연 뒤에는 인터넷이 없어도 열리게 함. 노래나 그림을 고치면 숫자를 올리세요 */
+const CACHE='monster-baccarat-b84e1172';
+const FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','logo.jpg','music/lobby.mp3','music/normal.mp3'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('monster-baccarat-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  /* 게임 화면은 새 버전을 먼저 찾고, 안 되면 저장해 둔 것을 씀 */
+  if(e.request.mode==='navigate'){
+    e.respondWith(fetch(e.request).then(r=>{if(r.ok&&!r.redirected){const c=r.clone();e.waitUntil(caches.open(CACHE).then(x=>x.put('./',c)))}return r}).catch(()=>caches.match('./')));return;
+  }
+  if(new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.status===200){const c=n.clone();e.waitUntil(caches.open(CACHE).then(x=>x.put(e.request,c)))}return n})));
+});
