@@ -1,6 +1,6 @@
 /* 한 번 연 뒤에는 인터넷이 없어도 열리게 함. 노래나 그림을 고치면 숫자를 올리세요 */
-const CACHE='monster-baccarat-b84e1172';
-const FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','logo.jpg','music/lobby.mp3','music/normal.mp3'];
+const CACHE='monster-baccarat-dff2df72';
+const FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','logo.jpg','music/lobby.mp3','img/vq.webp','img/vqs.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('monster-baccarat-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
