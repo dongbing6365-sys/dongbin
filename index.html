@@ -449,7 +449,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin-bottom:5px}
     <li id="r3p"></li>
     <li id="r3b"></li>
     <li>플레이어와 뱅커는 한 번에 한쪽만 걸 수 있고, 내가 건 쪽 카드를 직접 쪼아요.</li>
-    <li>비기면 플레이어와 뱅커에 건 돈은 돌려받아요.</li>
+    <li>비기면 플레이어와 뱅커에 건 돈은 <strong>원금 그대로 돌려받아요</strong>. 타이에 건 돈은 8배를 따고 원금도 받아요.</li>
     <li>카드 8벌을 섞어 쓰고, 얼마 안 남으면 새로 섞어요.</li>
   </ul></details>
   <details><summary>배당과 확률</summary><ul id="odds"></ul><ul>
@@ -689,7 +689,7 @@ body.inLobby{overflow:hidden}
   <div class="seg" id="speed" role="group" aria-label="패 나누는 속도"><span>패 나누는 속도</span><button data-v="1">1x</button><button data-v="1.25">1.25x</button><button data-v="2">2x</button></div>
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <div class="ends"><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 3.5</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 3.6</button>
 </div></div>
 <div id="devb" hidden><button id="devm">개발자 메뉴</button><button id="devx">나가기</button></div>
 <div class="sheet" id="dev" role="dialog" aria-modal="true" aria-labelledby="devt" hidden><div><header><h2 id="devt">개발자 모드</h2><button id="devc">닫기</button></header><div id="devIn"></div></div></div>
@@ -725,6 +725,7 @@ body>header{background:linear-gradient(#0a0608d0,#0a060890),url(img/u_iron.webp)
 .spot strong{font:400 18px/1.25 "MB","Nanum Myeongjo",serif;color:#fff3d4}.spot.pair strong{font-size:13.5px;line-height:1.22}.spot small{color:#ffe6b4;opacity:1}
 .spot em{position:absolute;left:50%;bottom:-5px;translate:-50% 0;white-space:nowrap;z-index:1;background:linear-gradient(#f6e2b0,#cfa75c);border:1px solid #4a2c0c;box-shadow:0 2px 3px #000a;color:#2a1608;text-shadow:none;padding:0 9px}.spot.pair em{right:auto;top:auto;bottom:-12px;font-size:13px;line-height:18px;padding:0 7px}
 .spot:active:not(:disabled){transform:scale(.97)}.spot.hit{box-shadow:none;filter:brightness(1.4) drop-shadow(0 0 7px #ffcf6a) drop-shadow(0 0 2px #ffe9a0);z-index:1}.spot.out{filter:brightness(.55) saturate(.6)}
+.spot.push{filter:brightness(1.25) drop-shadow(0 0 7px #6ac8ff) drop-shadow(0 0 2px #d8f2ff);z-index:1}.spot.pair{grid-column:span 4!important;height:46px!important;padding:5px 3px 3px!important}.spot.pair small{line-height:1.15}.spot:not(.pair){height:64px}#bets{row-gap:9px;column-gap:8px}
 .spot.ban{background:none!important;opacity:1;filter:grayscale(1) brightness(.5)}
 .point{box-shadow:0 0 0 3px #ffd36a,0 0 14px #ffb03a!important}
 .chips{padding-block:13px 9px}
@@ -862,7 +863,7 @@ function playRound(shoe){
     if(draw)b.push(d());
   }
   const x=sum(p),y=sum(b);
-  return{p,b,w:x>y?'P':x<y?'B':'T',pp:p[0]%13===p[1]%13,bp:b[0]%13===b[1]%13};
+  return{p,b,w:x>y?'P':x<y?'B':'T',pp:p[0]%13===p[1]%13,bp:b[0]%13===b[1]%13,pf:(p[0]===p[1])+(b[0]===b[1])};
 }
 /* 보너스: 고른 쪽이 몇 점 차로 이겼는지에 따른 배당. -1은 잃음, 0은 돌려받음 */
 function bonusOf(r,side){
@@ -878,13 +879,16 @@ function payout(bets,r){
   if(r.w==='T')n+=g('T')*9+g('P')+g('B');
   if(r.pp)n+=g('PP')*12;
   if(r.bp)n+=g('BP')*12;
+  /* 이더 페어: 어느 한쪽이라도 페어. 퍼펙트 페어: 숫자와 무늬가 모두 같은 두 장. 한쪽 25배, 양쪽 200배 */
+  if(r.pp||r.bp)n+=g('EP')*6;
+  if(r.pf)n+=g('PF')*(r.pf>1?201:26);
   for(const k of ['P','B'])if(g(k+'B'))n+=g(k+'B')*(bonusOf(r,k)+1);
   return n;
 }
 /* --- 규칙 끝 --- */
 
 const START=100000,KEY='baccarat-v1',$=i=>document.getElementById(i);
-const SPOTS=[['P','플레이어','1배'],['T','타이','8배'],['B','뱅커','0.95배'],['PP','플레이어 페어','11배'],['PB','플레이어 보너스','최대 30배'],['BB','뱅커 보너스','최대 30배'],['BP','뱅커 페어','11배']];
+const SPOTS=[['P','플레이어','1배'],['T','타이','8배'],['B','뱅커','0.95배'],['PP','플레이어 페어','11배'],['EP','이더 페어','5배'],['BP','뱅커 페어','11배'],['PB','플레이어 보너스','최대 30배'],['PF','퍼펙트 페어','25배 · 200배'],['BB','뱅커 보너스','최대 30배']];
 const CHIPS=[[500,'5백','#8a5a2b'],[1000,'1천','#5d6b78'],[5000,'5천','#b8342f'],[10000,'1만','#23629f'],[50000,'5만','#5b2a63'],[100000,'10만','#1f7a63'],[500000,'50만','#22262b']];
 const SETS=['mus','sfx','sq'];
 const NAME={P:'플레이어',B:'뱅커',T:'타이'};
@@ -1021,7 +1025,7 @@ function settle(net,stake,r,b={}){
   S.rn=(S.rn||0)+1;S.bet=(S.bet||0)+stake;S.top=Math.max(S.top||0,S.bal);
   const rage=raging(o,S.hp);let lost=-net;
   /* 판에서는 졌어도 페어나 보너스를 맞혔으면 그만큼 피해 */
-  const up0=atkUp(),sideHit=()=>{if(side)hurt(side*(1+up0)*(WEAK[e?.id]?.[0]??1),(r.pp&&b.PP||r.bp&&b.BP?'페어':'보너스')+' 적중!')};
+  const up0=atkUp(),sideHit=()=>{if(side)hurt(side*(1+up0)*(WEAK[e?.id]?.[0]??1),(PAIRS.some(k=>gainOf(k,b,r)>0)?'페어':'보너스')+' 적중!')};
   if(net>0){
     S.win++;S.lose=0;let d=Math.max(net,side),why=[];const up=atkUp();if(up){d*=1+up;why.push(`공격력 +${Math.round(up*100)}%`)}
     if(S.rage){const m=S.cls==='alchemist'?3:2;d*=m;S.rage=false;why.push(`물약 ${m}배`)}
@@ -1075,7 +1079,7 @@ function settle(net,stake,r,b={}){
   return ev;
 }
 /* 칸 하나에서 딴 돈. 잃으면 음수 */
-const gainOf=(k,b,r)=>b[k]?payout({[k]:b[k]},r)-b[k]:0,SIDE=['PP','BP','PB','BB'],sideWin=(b,r)=>r?SIDE.reduce((a,k)=>a+Math.max(0,gainOf(k,b,r)),0):0;
+const gainOf=(k,b,r)=>b[k]?payout({[k]:b[k]},r)-b[k]:0,SIDE=['PP','EP','BP','PB','PF','BB'],PAIRS=['PP','BP','EP','PF'],sideWin=(b,r)=>r?SIDE.reduce((a,k)=>a+Math.max(0,gainOf(k,b,r)),0):0;
 const effText=e=>e.id==='rush'?`${Math.ceil(e.tm)}초 안에 걸어야 해요`:e.id==='quake'||e.id==='grip'?`다음 판은 ${e.ban==='P'?'플레이어':'뱅커'}에 걸 수 없어요`:['roar','charm','song','lure'].includes(e.id)?`최소 베팅이 ${won(minBet())}이 돼요`:SK[e.id][1];
 const game=m=>({bal:m==='easy'?EASY:START,shoe:newShoe(),hist:[],n:0,cnt:{P:0,B:0,T:0},peak:m==='easy'?EASY:START,last:null,chip:1000,stack:[],b:0,hp:SLOT[0].hp,line:newLine(),ng:0,beat:0,revd:false,ck:[START],eff:null,cd:2,rot:0,win:0,lose:0,coin:COIN0,drop:0,wp:0,ar:0,gear:{},inv:{bomb:0,pot:0,pure:0,rev:0},rage:false,cls:null,buff:0,evs:mix([0,1,2]),evn:0,rv:false,rn:0,top:START,bet:0,ult:0,uon:false,aim:0,grit:0,rel:[],relN:0,relO:null,wt:5});
 /* 모드마다 게임을 따로 보관. step: 초보자 실습 단계(3이면 끝) */
@@ -1546,10 +1550,10 @@ function squeeze(c,title,info){
     $('sqo').onclick=open;$('sqa').onclick=()=>{skip=true;open()};
   });
 }
-function flyChips(from){
+function flyChips(from,n=16){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate)return;
   const a=$(from).getBoundingClientRect(),b=$('bal').getBoundingClientRect();
-  for(let i=0;i<16;i++){
+  for(let i=0;i<n;i++){
     const e=document.createElement('i');e.className='fly';e.style.setProperty('--i',1+i%5);document.body.append(e);
     const x=a.left+a.width*(.2+.6*Math.random()),y=a.top+a.height*(.2+.5*Math.random()),X=b.right-40-Math.random()*50,Y=b.top+4;
     e.animate([{transform:`translate(${x}px,${y}px) scale(.4)`},{transform:`translate(${(x+X)/2-50+100*Math.random()}px,${(y+Y)/2}px) scale(1.1)`,offset:.5},{transform:`translate(${X}px,${Y}px) scale(.6)`,opacity:.3}],{duration:620,delay:i*42,easing:'ease-in-out',fill:'both'}).onfinish=()=>e.remove();
@@ -1862,7 +1866,7 @@ const face=c=>{const s=c/13|0,r=['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][c%13];retur
 function mood(m,look=0,down=0){const d=$('mon');d.style.setProperty('--look',look);d.style.setProperty('--down',down)}
 function clearHands(){
   for(const id of ['hp','hb']){const e=$(id);e.classList.remove('win');e.querySelector('.pt').textContent='–';e.querySelector('.cards').innerHTML='<div class="slot"></div><div class="slot"></div>'}
-  document.querySelectorAll('.hit,.out').forEach(e=>e.classList.remove('hit','out'));
+  document.querySelectorAll('.hit,.out,.push').forEach(e=>e.classList.remove('hit','out','push'));
 }
 function put(id){
   const box=$(id).querySelector('.cards'),slot=box.querySelector('.slot'),x='<div class="card back" role="img" aria-label="뒤집힌 카드"></div>';
@@ -1879,7 +1883,7 @@ function drawRule(){
   const o=ODDS,edge=v=>`카지노 우위 약 ${v}%`;
   $('r3p').textContent='플레이어는 두 장의 합이 0~5점이면 세 번째 카드를 받고, 6~7점이면 멈춰요.';
   $('r3b').textContent='뱅커는 플레이어가 멈췄으면 0~5점에서 받아요. 플레이어가 받았으면 0~2점은 무조건 받고, 3~6점은 플레이어의 세 번째 카드에 따라 정해져요. 7점이면 멈춰요.';
-  $('odds').innerHTML=[['P','플레이어','1배'],['B','뱅커','0.95배(수수료 5%)'],['T','타이','8배']].map(([k,n,m])=>`<li>${n} ${m}: 나올 확률 약 ${o.w[k]}%, ${edge(o.e[k])}</li>`).join('')+'<li>페어 11배(첫 두 장 숫자가 같을 때): 약 7.5%, 카지노 우위 약 10.4%</li><li>플레이어 보너스: 맞을 확률 약 29%, 카지노 우위 약 2.7%</li><li>뱅커 보너스: 맞을 확률 약 28%, 카지노 우위 약 9.4%</li><li>보너스 배당: 9점 차 30배, 8점 차 10배, 7점 차 6배, 6점 차 4배, 5점 차 2배, 4점 차 1배. 내추럴로 이기면 1배, 내추럴로 비기면 돌려받아요.</li>';
+  $('odds').innerHTML=[['P','플레이어','1배'],['B','뱅커','0.95배(수수료 5%)'],['T','타이','8배']].map(([k,n,m])=>`<li>${n} ${m}: 나올 확률 약 ${o.w[k]}%, ${edge(o.e[k])}</li>`).join('')+'<li>페어 11배(첫 두 장 숫자가 같을 때): 약 7.5%, 카지노 우위 약 10.4%</li><li>이더 페어 5배(어느 한쪽이라도 페어): 약 14.4%, 카지노 우위 약 13.7%</li><li>퍼펙트 페어 25배(숫자와 무늬가 모두 같은 두 장), 양쪽 다 나오면 200배: 약 3.3%, 카지노 우위 약 8%</li><li>플레이어 보너스: 맞을 확률 약 29%, 카지노 우위 약 2.7%</li><li>뱅커 보너스: 맞을 확률 약 28%, 카지노 우위 약 9.4%</li><li>보너스 배당: 9점 차 30배, 8점 차 10배, 7점 차 6배, 6점 차 4배, 5점 차 2배, 4점 차 1배. 내추럴로 이기면 1배, 내추럴로 비기면 돌려받아요.</li>';
 }
 /* --- 단계와 승패 --- */
 function winSnd(t){[60,64,67,72,76].forEach((m,i)=>ping(t+i*.11,.5,.2,440*2**((m-57)/12),440*2**((m-57)/12),'triangle',fx));chipWin(t+.55)}
@@ -1951,7 +1955,7 @@ const TUT=[
   ()=>['8점과 9점은 내추럴',`<p>처음 두 장으로 어느 한쪽이 8점이나 9점이면 카드를 더 받지 않고 바로 승부가 나요.</p><div class="row">${two('플레이어',12,21,'?')}${two('뱅커',8,32,'?')}</div>${quiz('누가 이겼을까요?',['플레이어','뱅커','타이'],0,'플레이어는 0 + 9 = 9점, 뱅커는 9 + 7 = 16이라 6점이에요.')}`],
   ()=>['세 번째 카드',`<p>내추럴이 아니면, 점수가 낮을 때 한 장을 더 받아요. 자동으로 진행되니 외우지 않아도 돼요.</p><ul><li>${$('r3p').textContent}</li><li>${$('r3b').textContent}</li></ul>`],
   ()=>['어디에 걸까',`<ul><li><strong>플레이어</strong>: 이기면 건 돈의 1배를 따요.</li><li><strong>뱅커</strong>: 이기면 0.95배를 따요. 5%는 수수료예요.</li><li><strong>타이</strong>: 비기면 8배. 약 10판에 1번꼴이라 잘 안 나와요.</li></ul><p>아래쪽 작은 칸은 페어와 보너스예요. 다음 장에서 알려 줄게요.</p>${quiz('뱅커에 걸었는데 비겼어요. 건 돈은?',['잃는다','돌려받는다'],1,'타이가 나오면 플레이어와 뱅커에 건 돈은 그대로 돌아와요.')}`],
-  ()=>['페어: 같은 카드 두 장',`<p>고른 쪽의 <strong>처음 두 장이 같은 숫자나 글자</strong>면 건 돈의 11배를 따요. 무늬는 달라도 돼요.</p><div class="row">${two('8과 8',7,33,'페어!')}${two('K와 Q',12,24,'페어 아님')}</div><ul><li>그 판에서 <strong>누가 이기든 상관없어요</strong>. 져도 페어면 받아요.</li><li>약 13판에 1번꼴로 나와요. 안 나오면 페어에 건 돈은 잃어요.</li></ul>${quiz('플레이어 페어에 걸었어요. 플레이어가 5, 5를 받고 졌다면?',['11배를 딴다','잃는다'],0,'페어는 승부와 상관없이 처음 두 장만 봐요.')}`],
+  ()=>['페어: 같은 카드 두 장',`<p>고른 쪽의 <strong>처음 두 장이 같은 숫자나 글자</strong>면 건 돈의 11배를 따요. 무늬는 달라도 돼요.</p><div class="row">${two('8과 8',7,33,'페어!')}${two('K와 Q',12,24,'페어 아님')}</div><ul><li>그 판에서 <strong>누가 이기든 상관없어요</strong>. 져도 페어면 받아요.</li><li>약 13판에 1번꼴로 나와요. 안 나오면 페어에 건 돈은 잃어요.</li><li><strong>이더 페어</strong>: 어느 쪽이든 페어가 나오면 5배예요.</li><li><strong>퍼펙트 페어</strong>: 숫자와 무늬까지 똑같은 두 장이면 25배, 양쪽 다 나오면 200배예요.</li></ul>${quiz('플레이어 페어에 걸었어요. 플레이어가 5, 5를 받고 졌다면?',['11배를 딴다','잃는다'],0,'페어는 승부와 상관없이 처음 두 장만 봐요.')}`],
   ()=>['보너스: 크게 이기기',`<p>고른 쪽이 <strong>4점 이상 크게 이기면</strong> 받아요. 점수 차이가 클수록 배당이 커져요.</p><div class="row">${[['플레이어',[1,15,29],'9점'],['뱅커',[12,14,38],'2점']].map(([n,c,t])=>`<div><div class="pair2">${c.map(face).join('')}</div>${n}<br><strong>${t}</strong></div>`).join('')}</div><p>7점 차이! 플레이어 보너스는 <strong>6배</strong>예요.</p><div class="btab">${[[9,30],[8,10],[7,6],[6,4],[5,2],[4,1]].map(([d,x])=>`<div>${d}점 차<b>${x}배</b></div>`).join('')}</div><ul><li><strong>내추럴로 이기면</strong> 점수 차이와 상관없이 1배예요. 내추럴로 비기면 돌려받아요.</li><li>3점 차 이하로 이기거나, 지거나, 그냥 비기면 잃어요.</li></ul>${quiz('뱅커 보너스에 걸었어요. 세 번째 카드까지 받고 뱅커가 6 대 4로 이겼다면?',['딴다','잃는다'],1,'2점 차이라 보너스는 잃어요. 4점 차이부터 받아요.')}`],
   ()=>['올인, 쪼기, 기록판',`<ul><li><strong>올인</strong>: 남은 돈보다 큰 칩을 누르면 남은 돈이 전부 들어가요.</li><li><strong>쪼기</strong>: 내가 건 쪽 카드를 손가락으로 천천히 밀어 열어요.</li><li><strong>육매</strong>: 결과를 나온 순서대로 적어요.</li><li><strong>본매</strong>: 같은 결과가 이어지면 아래로, 바뀌면 옆줄로 가요.</li><li><strong>중국점</strong>: 본매 모양이 규칙적이면 빨강, 아니면 파랑이에요.</li></ul><p>기록판은 재미로 보는 거예요. 지난 결과로 다음 판을 맞힐 수는 없어요.</p>`],
   ()=>easy()?['초보자 모드의 목표',`<ul><li><strong>1만원</strong>으로 시작해 <strong>3만원</strong>을 만들면 졸업이에요.</li><li>먼저 세 가지를 직접 해 보면서 배워요.</li><li>다 배우면 추천을 보여 줘요. 따라도 되고, 마음대로 걸어도 돼요.</li></ul><p>카드는 보스전과 똑같이 무작위로 섞어요. 봐주기도, 조작도 없어요.</p>`]:['보스와 싸우기',`<ul><li>이기면 <strong>딴 돈만큼</strong> 보스 체력이 깎여요. 딴 돈도 그대로 내 거예요.</li><li>지면 건 돈을 잃어요. 0원이 되면 첫 번째 싸움부터 다시 시작해요. 장비와 전리품은 그대로 남아요.</li><li>지역은 4곳이고, 지역마다 한 종족의 작은, 중간, 큰 보스가 차례로 나와요. 어떤 종족이 나올지는 매번 랜덤이에요. 엔딩을 보고 다음 회차로 가면 새 종족이 나와요.</li><li>보스를 잡으면 전리품을 받아 상점에서 칼과 갑옷, 폭탄 같은 아이템을 살 수 있어요.</li><li>모험을 시작할 때 직업 6개 중 하나를 골라요. 직업마다 장비가 달라서, 다른 직업으로 바꾸면 장비와 소모품은 처음부터예요. 지역을 깨면 유물을 하나 고르고, 상인, 상자, 제단 중 하나를 만나요.</li><li>이기거나 지면 궁극기 게이지가 차요. 가득 차면 눌러서 쓰세요.</li><li>구경은 횟수가 정해져 있어요. 다 쓰고 또 구경하면 보스가 회복하고, 보스 체력이 가득하면 가진 돈의 10~20%를 뺏어요.</li><li>스킬은 걸기 전에 미리 알려 줘요. 구경만 하는 판에는 스킬이 지나가지 않아요.</li></ul><p>스킬은 돈과 체력에만 영향을 주고, 카드와 승률은 바꾸지 않아요.</p>`]
@@ -1980,7 +1984,7 @@ async function deal0(){
   const r=playRound(S.shoe),back=payout(b,r);
   shown={bets:b,bal:S.bal-stake,hp:easy()?GOAL-S.bal:S.hp,eff:S.eff&&{...S.eff}};busy=true;
   /* 결과를 먼저 저장해서 도중에 닫아도 판이 유지됨 */
-  if(stake)S.last=S.stack;S.stack=[];S.bal+=back-stake;S.hist.push(r.w);S.n++;S.cnt[r.w]++;const after=S.bal,ev=easy()?[]:settle(back-stake,stake,r,b);if(!easy()){if(b.T&&r.w==='T')win1('tie');if(b.PP&&r.pp||b.BP&&r.bp)win1('pair');if(b.PB&&bonusOf(r,'P')>=10||b.BB&&bonusOf(r,'B')>=10)win1('bonus')}S.peak=Math.max(S.peak,S.bal);save();
+  if(stake)S.last=S.stack;S.stack=[];S.bal+=back-stake;S.hist.push(r.w);S.n++;S.cnt[r.w]++;const after=S.bal,ev=easy()?[]:settle(back-stake,stake,r,b);if(!easy()){if(b.T&&r.w==='T')win1('tie');if(PAIRS.some(k=>gainOf(k,b,r)>0))win1('pair');if(b.PB&&bonusOf(r,'P')>=10||b.BB&&bonusOf(r,'B')>=10)win1('bonus')}S.peak=Math.max(S.peak,S.bal);save();
   /* 테이블이 화면 밖이면 올려서 보여주고, 끝나면 베팅하던 자리로 돌아감 */
   clearTimeout(backT);const y0=scrollY,up=$('mon').getBoundingClientRect().top<0;if(up)scrollTo({top:$('stand').getBoundingClientRect().top+scrollY-8,behavior:'smooth'});
   if(S.bal<1&&A&&S.mus)songBuf('over').catch(()=>{delete buf.over});
@@ -2013,12 +2017,12 @@ async function deal0(){
   await wait(350);
   if(r.w!=='B')$('hp').classList.add('win');if(r.w!=='P')$('hb').classList.add('win');
   $('s'+r.w).classList.add('hit');for(const k of SIDE)if(payout({[k]:100},r)>100)$('s'+k).classList.add(b[k]?'hit':'out');
-  for(const k in b){const x=gainOf(k,b,r);if(x>0)floatNum('s'+k,'+'+x.toLocaleString('ko-KR'),'#ffe08a')}
+  for(const k in b){const x=gainOf(k,b,r);if(x>0)floatNum('s'+k,'+'+x.toLocaleString('ko-KR'),'#ffe08a');else if(!x){$('s'+k).classList.add('push');floatNum('s'+k,'원금 반환','#a8e0ff');flyChips('s'+k,7)}}
   const net=back-stake,side=sideWin(b,r),nmOf=k=>SPOTS.find(x=>x[0]===k)[1],sg=x=>(x<0?'−':'+')+won(Math.abs(x)),ks=Object.keys(b);
-  const pair=ks.length>1?ks.map(k=>{const x=gainOf(k,b,r);return `${nmOf(k)} ${x?sg(x):'돌려받음'}`}).join(', '):[['pp','PP'],['bp','BP']].filter(([q])=>r[q]).map(([,k])=>nmOf(k)+(b[k]?' 적중':' 나옴')).join(', ');
-  const res=`${r.w==='T'?'타이':NAME[r.w]+' 승'}${pair?' · '+pair:''} · ${ks.length>1?'합계 ':''}${net>0?'+'+won(net):net<0?'−'+won(-net):stake?'본전':'구경한 판'}`;mood('');
+  const pair=ks.length>1?ks.map(k=>{const x=gainOf(k,b,r);return `${nmOf(k)} ${x?sg(x):'원금 반환'}`}).join(', '):[['pp','PP'],['bp','BP']].filter(([q])=>r[q]).map(([,k])=>nmOf(k)+(b[k]?' 적중':' 나옴')).join(', ');
+  const res=net>0&&ks.length>1?`${r.w==='T'?'타이':NAME[r.w]+' 승'} · ${pair} · 모두 ${won(back)} 받음`:`${r.w==='T'?'타이':NAME[r.w]+' 승'}${pair?' · '+pair:''} · ${ks.length>1?'합계 ':''}${net>0?'+'+won(net):net<0?'−'+won(-net):stake?`원금 ${won(back)} 돌려받음`:'구경한 판'}`;mood('');
   const quip=easy()?'':V(!stake?'watch':net>0?'win':net<0?'lose':'tie'),told=()=>easy()?say(res,net>0):say(quip,net>0,res);told();
-  if(net>0){snd(chipWin);flyChips('s'+(b[r.w]?r.w:r.pp&&b.PP?'PP':r.bp&&b.BP?'BP':b.PB&&bonusOf(r,'P')>0?'PB':'BB'))}else if(side){snd(chipWin);flyChips('s'+SIDE.find(k=>gainOf(k,b,r)>0))}else if(back)snd(chipPut);
+  if(net>0){snd(chipWin);flyChips('s'+(b[r.w]?r.w:SIDE.find(k=>gainOf(k,b,r)>0)))}else if(side){snd(chipWin);flyChips('s'+SIDE.find(k=>gainOf(k,b,r)>0))}else if(back)snd(chipPut);
   shown.bal=after;shown.bets={};draw();
   if(stake||ev.length){
     await wait(ks.length>1?1900:1000);
@@ -2073,7 +2077,7 @@ $('bets').onclick=e=>{
   const k0=t.dataset.k,opp=k0==='P'?'B':k0==='B'?'P':'',moved=opp&&bets()[opp];if(moved)S.stack=S.stack.filter(x=>x[0]!==opp);
   const free=S.bal-total(),amt=Math.min(S.chip,free);
   if(amt<1){easy()?say('이미 가진 돈을 전부 걸었어요. 카드 받기를 눌러 주세요'):say('더 나올 것도 없으면서!',false,"전부 걸었어요. '카드 받기'를 누르세요");return}
-  document.querySelectorAll('.hit,.out').forEach(e=>e.classList.remove('hit','out'));
+  document.querySelectorAll('.hit,.out,.push').forEach(e=>e.classList.remove('hit','out','push'));
   S.stack.push([t.dataset.k,amt]);const all=amt===free;snd(chipPut);if(all){snd(chipPut,.13);snd(chipPut,.26)}
   betSay(all,moved?`${NAME[opp]}에 건 칩은 돌려받았어요`:'');save();draw();
 };
