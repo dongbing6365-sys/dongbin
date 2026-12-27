@@ -71,7 +71,7 @@ h1{font-size:21px;line-height:1.05}
 #mon[data-a=cast]::after{animation:ring 1s}@keyframes ring{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .mo[data-a=in]>svg{animation:monin .8s cubic-bezier(.2,.9,.3,1.2)}@keyframes monin{from{transform:translateY(105%) scale(.8)}}
 .mo[data-a=cast]>svg{animation:moncast 1s}@keyframes moncast{20%,80%{transform:translateY(-9px) scale(1.06)}40%{transform:translate(-3px,-9px) scale(1.06)}60%{transform:translate(3px,-9px) scale(1.06)}}
-.mo[data-a=die]>svg{animation:mondie 1.3s forwards}@keyframes mondie{25%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}100%{transform:rotate(26deg) translateY(85%) scale(.8);opacity:0}}
+.mo[data-a=die]>svg{animation:mondie 1.3s forwards;transform-origin:50% 100%}@keyframes mondie{7%{transform:translateX(-9px) scale(1.05,1.03)}14%{transform:translateX(9px) scale(1.05,1.02)}21%{transform:translateX(-6px) scale(1.03)}28%{transform:translateX(4px)}36%{transform:none;opacity:1}62%{transform:translateY(5%) scale(1.01,.95);opacity:.75}100%{transform:translateY(20%) scale(1.03,.8);opacity:0}}
 /* 기본(말랑이): 통통 */
 .mo[data-k=slime1] .body{animation:squish 1.5s ease-in-out infinite}@keyframes squish{50%{transform:scale(1.07,.91)}}
 .mo[data-a=hit]>svg{animation:hSq .6s}@keyframes hSq{20%{transform:scale(1.3,.62)}50%{transform:scale(.86,1.18)}75%{transform:scale(1.08,.94)}}
@@ -592,14 +592,20 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin-bottom:5px}
 <div id="toast" role="status" hidden></div><div id="boom" role="dialog" aria-label="큰 보스 등장" hidden></div>
 <style>
 #fall{position:fixed;inset:0;z-index:11;overflow:hidden;color:#fff;text-align:center}
-#fall .hit{position:absolute;inset:0;background:#fff;animation:gone .45s forwards}@keyframes gone{to{opacity:0}}
-#fall .crk{position:absolute;inset:0;width:100%;height:100%}.crk path{fill:none;stroke:#fff;stroke-width:.42;stroke-linejoin:bevel;stroke-dasharray:1;stroke-dashoffset:1;animation:crk .5s .1s forwards}.crk path:nth-child(2n){animation-delay:.72s;stroke-width:.24}@keyframes crk{to{stroke-dashoffset:0}}
-#fall .dust{position:absolute;inset:0;background:#000;opacity:0}#fall.drop .dust{animation:dark 1.2s .75s forwards}@keyframes dark{to{opacity:1}}#fall.drop .crk{animation:gone 1s .5s forwards}
-#fall.end{background:radial-gradient(circle at 50% 28%,#5a0f1c,#14040a 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:auto;animation:lit .5s}@keyframes lit{from{background-color:#000;opacity:.2}}
+#fall .hit{position:absolute;inset:0;background:radial-gradient(circle at var(--bx) var(--by),#ff5a2a88,#a80c1899 45%,#30040acc);animation:fHit .7s ease-out both}@keyframes fHit{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+#fall .edge{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#0000 34%,#5a060cb0 78%,#1a0206 100%);animation:fEdg 2.4s ease-in both}@keyframes fEdg{0%{opacity:0}16%{opacity:.9}30%{opacity:.5}44%{opacity:1}58%{opacity:.6}72%,100%{opacity:1}}
+#fall .nite{position:absolute;left:var(--bx);top:var(--by);width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;background:radial-gradient(circle,#0000 5%,#3a0408a0 8%,#0c0206f0 13%,#040103 19%);animation:fNit 1.7s .75s cubic-bezier(.45,0,.75,.6) both}@keyframes fNit{0%{transform:scale(2.6);opacity:0}22%{opacity:1}72%{transform:scale(.62)}88%{transform:scale(.7)}100%{transform:scale(.02)}}
+#fall .blk0{position:absolute;inset:0;background:#040103;animation:fBlk .35s 2.25s both}@keyframes fBlk{from{opacity:0}}
+body.dead #vfx{z-index:12}
+#fall.end{background:#040103;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:auto}
+#fall .fbg{position:fixed;inset:0;z-index:-1}#fall .fbg svg{width:100%;height:100%}#fall .fbg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 27%,#4a0a1240,#12040acc 48%,#060204f5 78%)}
+#fall.show .fbg{animation:fIn 1.8s .55s both}#fall.show .who :is(.pic,.zau){animation:fIn 1.1s .6s both!important}@keyframes fIn{from{opacity:0}}#fall.show .who .qe{display:inline;animation:fEye 1.9s both}@keyframes fEye{0%{opacity:0}14%{opacity:1}20%{opacity:.2}28%,62%{opacity:1}100%{opacity:0}}#fall.show .who :is(.zfx,.lid){animation:fNo 1.5s!important}@keyframes fNo{0%,99%{opacity:0}}
+#fall.show h2{animation:slam .5s 1.25s cubic-bezier(.3,.9,.3,1.1) both}#fall.show :is(q,p,.btns){animation:fIn .6s 1.7s both}
 #fall .mini{height:min(27vh,220px)}
 #fall h2{font-size:clamp(68px,22vw,104px);line-height:1;background:linear-gradient(#ff9a7a 10%,#d8302a 46%,#6a0a10 70%,#b8241e 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 1px 0 #3a1a08) drop-shadow(0 3px 2px #000c) drop-shadow(0 0 12px #0008);animation:slam .42s cubic-bezier(.3,.9,.3,1.1) both}
 #fall q{quotes:"“" "”";font-size:18px;color:#ffd0a8;word-break:keep-all;max-width:420px}#fall p{margin:0;font-size:16px;line-height:1.55;word-break:keep-all}
 #fall .btns{display:grid;gap:10px;width:min(100%,340px);margin-top:8px}#fall .main{background:var(--ivory);color:var(--ink);font-weight:700;font-size:19px;border-radius:14px;min-height:56px}#fall .sub{border:1px solid #ffffff60;border-radius:14px}
+.mo[data-k][data-a=die]>svg.pm{animation:mondie 1.3s forwards;transform-origin:50% 100%}
 </style>
 <div id="fall" role="dialog" aria-label="패배" hidden></div>
 <div id="flash"></div>
@@ -676,7 +682,7 @@ body.inLobby{overflow:hidden}
   <div class="seg" id="speed" role="group" aria-label="패 나누는 속도"><span>패 나누는 속도</span><button data-v="1">1x</button><button data-v="1.25">1.25x</button><button data-v="2">2x</button></div>
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <div class="ends"><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 3.2</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 3.3</button>
 </div></div>
 <div id="devb" hidden><button id="devm">개발자 메뉴</button><button id="devx">나가기</button></div>
 <div class="sheet" id="dev" role="dialog" aria-modal="true" aria-labelledby="devt" hidden><div><header><h2 id="devt">개발자 모드</h2><button id="devc">닫기</button></header><div id="devIn"></div></div></div>
@@ -1700,7 +1706,11 @@ const VX=(()=>{
     fighter:(W,H)=>{const y=H*.5;flash(W/2,y,W*1.5,'#ffd060',.98,.7);ring(W/2,y,W*1.8,'#ffe08a',.98,.7);ring(W/2,y,W*1.2,'#ffffff',1.06,.6);for(let i=0;i<12;i++){const a=i*.52;bolt(W/2,y,W/2+Math.cos(a)*W*.75,y+Math.sin(a)*W*.9,i%2?'#ffd84a':'#fff0b0',.96+i*.02,.7)}chunk(W/2,H*.75,30,i=>shard('#4a3a32',i),640,{d:1,s0:12,s1:38,w:W*.35});sparks(W/2,y,50,'#ffe08a',720,{d:.98});puff(W/2,H*.9,12,170,'#6a5a4c',{w:W*.45,d:1})}};
   const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,go=f=>{if(still()||!fx.complete||!fx.naturalWidth)return;try{f();start()}catch(e){console.warn(e)}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)A.length=0});
-  return {bits:(k,n)=>go(()=>{const b=box('#mon');(DEB[k]||DEB.orc)(b.x,b.y,n)}),strike:k=>go(()=>ATK[k](box('.hands'))),hit:c=>go(()=>{const b=box('#mon');HIT[c](b)}),pose:c=>go(()=>{const h=document.querySelector('.jsg .he');if(h)POSE[c](box(h))}),ult:c=>go(()=>ULTI[c](innerWidth,innerHeight)),clear:()=>{A.length=0}};
+  /* 쓰러진 몬스터가 재와 불티가 되어 흩어짐 */
+  const DIEC={orc:'#ff8a3a',goblin:'#ffd24a',golem:'#ff9a4a',raider:'#ffc880',demon:'#ff4a2a',angel:'#fff0b0',cave:'#8af0a0',undead:'#5affa0',dragon:'#ff8a2a',vamp:'#ff3a5a',deep:'#8adcff',mech:'#ffb04a',house:'#ffd86a',slime:'#ff9ab4'};
+  const dieFx=(k,b)=>{const c=DIEC[k]||'#ff8a3a',w=b.w*.32;flash(b.x,b.y,b.w*.9,c,0,.45,.7);for(let i=0;i<7;i++){const y=b.t+b.h*(.12+i*.13),d=.28+i*.09;embers(b.x,y,9,c,w,{d});puff(b.x,y+10,2,74,i%2?'#2a2226':'#3c3236',{w,d,vy:-46,l:1.15,a:.62})}for(let i=0;i<26;i++)add({i:glow(i%3?c:'#fff2d0'),x:b.x+rr(-w,w),y:b.t+b.h*rr(.15,.95),vx:rr(-22,46),vy:rr(-190,-60),k:.5,s:rr(3,9),e:1.5,l:rr(.9,1.7),d:rr(.3,.95),add:1})};
+  const doom=(W,H,k)=>{const c=DIEC[k]||'#ff5a2a';for(const [x,d] of [[.2,.16],[.44,.27],[.68,.38]]){slash(W*(x+.3),H*.02,W*(x+.24),H*.5,W*(x-.14),H*.93,15,'#d8201a',d,.85);embers(W*x,H*.5,12,'#ff6a2a',W*.12,{d:d+.1})}flash(W/2,H*.4,W*1.5,'#ff2a1a',.16,.7,.7);for(let i=0;i<9;i++)puff(W*(i/8),H+10,2,190,'#1c0c10',{w:60,vy:-130,d:.75+i%3*.12,l:1.5,a:.85});embers(W/2,H*.9,46,'#ff7a2a',W*.5,{d:.6});for(let i=0;i<30;i++)add({i:glow(i%3?'#ff6a2a':c),x:rr(0,W),y:H*rr(.55,1.05),vx:rr(-20,20),vy:rr(-210,-80),s:rr(4,11),e:2,l:rr(1.2,2.2),d:rr(1.2,2.2),add:1})};
+  return {die:k=>go(()=>dieFx(k,box('#mon'))),doom:(W,H,k)=>go(()=>doom(W,H,k)),bits:(k,n)=>go(()=>{const b=box('#mon');(DEB[k]||DEB.orc)(b.x,b.y,n)}),strike:k=>go(()=>ATK[k](box('.hands'))),hit:c=>go(()=>{const b=box('#mon');HIT[c](b)}),pose:c=>go(()=>{const h=document.querySelector('.jsg .he');if(h)POSE[c](box(h))}),ult:c=>go(()=>ULTI[c](innerWidth,innerHeight)),clear:()=>{A.length=0}};
 })();
 const bits=(k,n=11)=>VX.bits(k,n);
 function strike(k){
@@ -1856,21 +1866,17 @@ function pop(html){$('box').innerHTML=html;$('ov').hidden=false;$('ov').scrollTo
 /* --- 패배: 화면이 갈라지고 무너진 뒤 결과가 나옴 --- */
 let over=false,fallT=[],fallA=[];
 function newRun(ng,keepBeat){const {coin,wp,ar,gear,inv,beat}=S;Object.assign(S,game('normal'),{coin,wp,ar,gear,inv,ng,beat:keepBeat?beat:0,line:newLine(ng)});S.wsAll=0;S.ck=[startBal()];setBoss(0,startBal());S.top=S.bal;monKey='';tip=''}
-function crackSnd(t){for(let i=0;i<5;i++){const x=t+i*.13+Math.random()*.05;hiss(x,.05,1.1,'highpass',3200,1800,.7,fx,.001);ping(x,.07,.35,900+Math.random()*700,240,'triangle',fx)}}
-function fallSnd(t){hiss(t,1.9,.9,'lowpass',900,90,.7,fx,.12);ping(t,1.1,.8,70,26,'sine',fx);for(let i=0;i<14;i++){const x=t+.15+Math.random()*1.4;hiss(x,.09,.55*Math.random()+.2,'bandpass',700+Math.random()*1500,300,1,fx,.002);if(i%3===0)clack(x,.8)}}
+function beatSnd(t){[0,.22].forEach((d,i)=>{ping(t+d,.22,i?.75:1,i?62:74,34,'sine',fx);hiss(t+d,.08,.35,'lowpass',260,90,.8,fx,.004)})}
+function doomSnd(t){hiss(t,.5,.9,'bandpass',4200,500,.9,fx,.01);hiss(t+.12,.45,.8,'bandpass',3600,400,.9,fx,.01);hiss(t+.24,.6,1,'bandpass',3000,260,.8,fx,.01);ping(t+.1,1.4,.9,82,24,'sine',fx);hiss(t+.7,1.7,.55,'lowpass',160,520,.6,fx,1.1)}
 function slamSnd(t){ping(t,.7,1,95,28,'sine',fx);hiss(t,.35,.9,'lowpass',1400,120,.8,fx,.002)}
-function cracks(){
-  let d='';for(let i=0;i<11;i++){let a=i*Math.PI*2/11+Math.random()*.4,x=50,y=42,p=`M${x} ${y}`;for(let k=0;k<7;k++){a+=(Math.random()-.5)*.9;const l=6+Math.random()*8;x+=Math.cos(a)*l;y+=Math.sin(a)*l;p+=`L${x.toFixed(1)} ${y.toFixed(1)}`;if(k===2||k===4){const b=a+(Math.random()<.5?1:-1)*.9;d+=`<path pathLength="1" d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(b)*13).toFixed(1)} ${(Math.sin(b)*13).toFixed(1)}"/>`}}d+=`<path pathLength="1" d="${p}"/>`}
-  return `<svg class="crk" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
-}
 function defeat(quiet){
   const f=$('fall'),later=(t,g)=>fallT.push(setTimeout(g,t)),e=easy();
   for(const id of ['rs','set','shop','book'])if(!$(id).hidden)shut();
   const end=()=>{
-    fallT.forEach(clearTimeout);fallT=[];f.onclick=null;f.className='end';
-    f.innerHTML=`<div class="who">${mini(e?{k:'slime',t:1}:boss(),'taunt').replace(/(id="|url\(#)(g\dm)\b/g,'$1$2f')}</div><h2>패배</h2>${e?'<q>다음엔 이길 수 있을 거야!</q>':`<q>${voice().gloat}</q>`}<p>${e?`${S.n}판째에서 돈을 모두 잃었어요.<br>한 번에 조금씩 걸면 더 오래 할 수 있어요.`:`${S.ng?S.ng+1+'회차 ':''}${boss().r+1}지역 ${boss().name}에게 졌어요.<br>10만원으로 첫 번째 싸움부터 다시 시작해요.<br>장비와 전리품은 그대로예요.`}</p><div class="btns"><button class="main" id="reS">${e?'1만원으로 다시 도전':'다시 도전하기'}</button><button class="sub" id="homeS">로비로</button></div>`;
+    fallT.forEach(clearTimeout);fallT=[];f.onclick=null;f.className=quiet?'end':'end show';document.body.classList.remove('dead');
+    f.innerHTML=`<div class="fbg" aria-hidden="true">${sceneSvg(e?'slime':boss().k).replace(/skyG/g,'skyGf')}</div><div class="who">${mini(e?{k:'slime',t:1}:boss(),'taunt').replace(/(id="|url\(#)(g\dm)\b/g,'$1$2f')}</div><h2>패배</h2>${e?'<q>다음엔 이길 수 있을 거야!</q>':`<q>${voice().gloat}</q>`}<p>${e?`${S.n}판째에서 돈을 모두 잃었어요.<br>한 번에 조금씩 걸면 더 오래 할 수 있어요.`:`${S.ng?S.ng+1+'회차 ':''}${boss().r+1}지역 ${boss().name}에게 졌어요.<br>10만원으로 첫 번째 싸움부터 다시 시작해요.<br>장비와 전리품은 그대로예요.`}</p><div class="btns"><button class="main" id="reS">${e?'1만원으로 다시 도전':'다시 도전하기'}</button><button class="sub" id="homeS">로비로</button></div>`;
     fallA.forEach(a=>a.cancel());fallA=[];
-    if(!quiet)snd(slamSnd,.28);
+    if(!quiet){snd(slamSnd,1.4);if(!e)snd(roarSnd,.7)}
     const mo=f.querySelector('.mo'),loop=setInterval(()=>{if(!mo.isConnected)return clearInterval(loop);mo.dataset.a='idle';void mo.offsetWidth;mo.dataset.a='taunt'},2400);
     const again0=()=>{
       over=false;delete buf.over;f.hidden=true;f.innerHTML='';document.body.classList.remove('inLobby');monKey='';
@@ -1881,19 +1887,12 @@ function defeat(quiet){
   };
   over=true;f.hidden=false;document.body.classList.add('inLobby');if(A&&S.mus)track();
   if(quiet||matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate)return end();
-  scrollTo(0,0);f.className='';f.innerHTML='<i class="hit"></i>'+cracks()+'<div class="dust"></div>';snd(hurtSnd);snd(crackSnd,.12);snd(crackSnd,.75);
-  const all=[document.querySelector('header'),document.querySelector('main')];
-  all.forEach(x=>x&&fallA.push(x.animate([0,-9,8,-7,6,-4,3,0].map((v,i)=>({transform:`translate(${v}px,${i%2?5:-4}px)`})),{duration:520,iterations:3})));
-  later(1500,()=>{
-    snd(fallSnd);const H=innerHeight;
-    const bits=[...document.querySelectorAll('header button,.bal,#stand,#hp,#hb,.spot,.chip:not([hidden]),#acts button:not([hidden]),#coach:not([hidden])')];
-    for(const x of bits){
-      const b=x.getBoundingClientRect(),d=Math.max(0,(1-b.top/H))*520+Math.random()*260,a=(Math.random()-.5)*(b.width>200?34:120),sx=(Math.random()-.5)*90;
-      fallA.push(x.animate([{transform:'none',easing:'cubic-bezier(.5,0,.9,.5)'},{transform:`translate(${sx*.15}px,14px) rotate(${a*.12}deg)`,offset:.18,easing:'cubic-bezier(.55,.05,.9,.45)'},{transform:`translate(${sx}px,${H+300}px) rotate(${a}deg)`}],{duration:1050+Math.random()*350,delay:d,fill:'forwards'}));
-    }
-    f.classList.add('drop');
-  });
-  later(3500,end);later(700,()=>{f.onclick=end});
+  /* 보스가 덮쳐 할퀴고, 촛불이 꺼지듯 어두워진 뒤, 어둠 속에서 눈빛이 켜짐 */
+  scrollTo(0,0);const b=$('mon').getBoundingClientRect();f.style.setProperty('--bx',b.left+b.width/2+'px');f.style.setProperty('--by',b.top+b.height/2+'px');document.body.classList.add('dead');
+  f.className='';f.innerHTML='<i class="hit"></i><i class="edge"></i><i class="nite"></i><i class="blk0"></i>';act('atk');snd(hurtSnd);snd(doomSnd,.18);for(const t of [.95,1.55,2.05])snd(beatSnd,t);
+  VX.doom(innerWidth,innerHeight,e?'slime':boss().k);
+  [document.querySelector('header'),document.querySelector('main')].forEach(x=>x&&fallA.push(x.animate([0,-10,9,-7,6,-4,2,0].map((v,i)=>({transform:`translate(${v}px,${i%2?5:-4}px)`})),{duration:560,delay:120})));
+  later(2650,end);later(700,()=>{f.onclick=end});
 }
 function check(quiet){
   if(place!=='fight'||!$('fall').hidden||!$('tale').hidden)return true;
@@ -1999,7 +1998,7 @@ async function deal(){
     if(easy()){if(net)await fight([{a:net>0?'hit':'atk',v:Math.abs(net),t:net>0?`말랑이에게 ${won(net)} 피해!`:`말랑이의 반격! −${won(-net)}`}]);}
     else await fight(ev);
     const dead=easy()?S.bal>=GOAL:S.hp<=0;
-    if(dead){act('die');snd(dieSnd);const fin=`${jo(easy()?'말랑이':boss().name,'을','를')} 쓰러뜨렸어요!`;easy()?say(fin,true):say(V('die'),true,fin);await wait(1300*S.speed)}
+    if(dead){act('die');VX.die(easy()?'slime':boss().k);snd(dieSnd);const fin=`${jo(easy()?'말랑이':boss().name,'을','를')} 쓰러뜨렸어요!`;easy()?say(fin,true):say(V('die'),true,fin);await wait(1300*S.speed)}
     else{const k=ev.find(x=>x.sk);k?say(k.q,false,k.t):told()}
   }
   busy=false;showToasts();
@@ -2425,7 +2424,7 @@ $('shopIn').onclick=async e=>{
     const v=Math.min(S.hp,Math.ceil(boss().hp*(S.cls==='alchemist'?.12:.08)));shown={bets:bets(),bal:S.bal-total(),hp:S.hp,eff:S.eff};S.inv.bomb--;S.hp-=v;const bv=[{a:'hit',v,t:`${USE.bomb[0]}! ${won(v)} 피해!`}];riseUp(bv);if(S.hp<=0){loot();win1('bomb')}
     busy=true;save();shut();draw();scrollTo({top:$('stand').getBoundingClientRect().top+scrollY-8,behavior:'smooth'});await wait(350);
     await fight(bv);
-    if(S.hp<=0){act('die');snd(dieSnd);say(V('die'),true,`${jo(boss().name,'을','를')} 쓰러뜨렸어요!`);await wait(1300*S.speed)}
+    if(S.hp<=0){act('die');VX.die(easy()?'slime':boss().k);snd(dieSnd);say(V('die'),true,`${jo(boss().name,'을','를')} 쓰러뜨렸어요!`);await wait(1300*S.speed)}
     busy=false;draw();showToasts();check();
   }
 };
@@ -2463,7 +2462,7 @@ ${[...KINDS,'house'].map(k=>`<h3>${sn(k)}${NEW2[k]?` (${NEW2[k]}회차부터)`:'
 /* 원하는 싸움이나 장면으로 이동. 떠 있던 화면은 모두 정리 */
 function devGo(k,t,o={}){
   clearTimeout(boomT);clearTimeout(taleT);fallT.forEach(clearTimeout);fallT=[];fallA.forEach(a=>a.cancel());fallA=[];over=fin=false;
-  for(const i of ['ov','boom','tale','fall','sq','job','rs','set','shop','book','dev'])$(i).hidden=true;$('tale').innerHTML='';$('fall').className='';
+  for(const i of ['ov','boom','tale','fall','sq','job','rs','set','shop','book','dev'])$(i).hidden=true;$('tale').innerHTML='';$('fall').className='';document.body.classList.remove('dead');
   if(easy())swap('normal');const ng=k==='house'?Math.max(3,dvNg):dvNg,rest=mix(pool(ng).filter(x=>x!==k)).slice(0,4),c=S.cls||'warrior',b=k==='house'?12:(o.r??1)*3+t;
   Object.assign(S,game('normal'),{ng,cls:c,wp:S.wp,ar:S.ar,gear:S.gear,rel:S.rel,pro:true,step:3,tut:true});
   if(k!=='house')rest[b/3|0]=k;S.line=setLine(rest.slice(0,4)).concat(ng>=3?['house']:[]);S.relN=o.relN??3;S.evn=o.evn??3;setBoss(b,o.bal??2000000);if(o.hp!==undefined)S.hp=o.hp;S.evs=o.evs||[0,1,2];
