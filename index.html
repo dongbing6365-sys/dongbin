@@ -682,7 +682,7 @@ body.inLobby{overflow:hidden}
   <div class="seg" id="speed" role="group" aria-label="패 나누는 속도"><span>패 나누는 속도</span><button data-v="1">1x</button><button data-v="1.25">1.25x</button><button data-v="2">2x</button></div>
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <div class="ends"><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 3.3</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 3.4</button>
 </div></div>
 <div id="devb" hidden><button id="devm">개발자 메뉴</button><button id="devx">나가기</button></div>
 <div class="sheet" id="dev" role="dialog" aria-modal="true" aria-labelledby="devt" hidden><div><header><h2 id="devt">개발자 모드</h2><button id="devc">닫기</button></header><div id="devIn"></div></div></div>
@@ -1867,6 +1867,7 @@ function pop(html){$('box').innerHTML=html;$('ov').hidden=false;$('ov').scrollTo
 let over=false,fallT=[],fallA=[];
 function newRun(ng,keepBeat){const {coin,wp,ar,gear,inv,beat}=S;Object.assign(S,game('normal'),{coin,wp,ar,gear,inv,ng,beat:keepBeat?beat:0,line:newLine(ng)});S.wsAll=0;S.ck=[startBal()];setBoss(0,startBal());S.top=S.bal;monKey='';tip=''}
 function beatSnd(t){[0,.22].forEach((d,i)=>{ping(t+d,.22,i?.75:1,i?62:74,34,'sine',fx);hiss(t+d,.08,.35,'lowpass',260,90,.8,fx,.004)})}
+function crackSnd(t){for(let i=0;i<5;i++){const x=t+i*.13+Math.random()*.05;hiss(x,.05,1.1,'highpass',3200,1800,.7,fx,.001);ping(x,.07,.35,900+Math.random()*700,240,'triangle',fx)}}
 function doomSnd(t){hiss(t,.5,.9,'bandpass',4200,500,.9,fx,.01);hiss(t+.12,.45,.8,'bandpass',3600,400,.9,fx,.01);hiss(t+.24,.6,1,'bandpass',3000,260,.8,fx,.01);ping(t+.1,1.4,.9,82,24,'sine',fx);hiss(t+.7,1.7,.55,'lowpass',160,520,.6,fx,1.1)}
 function slamSnd(t){ping(t,.7,1,95,28,'sine',fx);hiss(t,.35,.9,'lowpass',1400,120,.8,fx,.002)}
 function defeat(quiet){
@@ -1942,7 +1943,10 @@ function tutor(i){
 }
 
 let backT=0;
-async function deal(){
+async function deal(){try{await deal0()}catch(e){console.error(e);if(busy)unstick()}}
+/* 결과는 판을 시작할 때 이미 저장돼 있어서, 연출만 건너뛰고 이어 감 */
+function unstick(){busy=false;mood('');for(const id of ['sq','boom'])$(id).hidden=true;draw();drawRoads();setTimeout(()=>{if(!busy)check()},150)}
+async function deal0(){
   if(busy||total()>S.bal||check())return;
   if(!easy()&&total()){
     if(S.stack.some(x=>banned(S.eff,x[0]))){say(banSay(S.eff),false,effText(S.eff));return}
