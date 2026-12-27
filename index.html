@@ -567,7 +567,7 @@ body.inLobby{overflow:hidden}
 :is(#camp,#tale) .sp{animation:spark 2.6s linear infinite}:is(#camp,#tale) .sp:nth-of-type(2n){animation-delay:-1.1s}:is(#camp,#tale) .sp:nth-of-type(3n){animation-delay:-1.9s}@keyframes spark{0%{transform:translateY(40px);opacity:0}25%{opacity:1}100%{transform:translate(10px,-70px);opacity:0}}
 #camp .hero{animation:nod 3.4s ease-in-out infinite;transform-box:fill-box}@keyframes nod{50%{translate:0 1.5px}}
 #title{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;padding:7vh 16px 6vh}
-#title img{width:min(48vw,26vh,210px);aspect-ratio:1;border-radius:22%;box-shadow:0 9px 0 #0005,0 0 0 5px #ffd08a;margin-bottom:2.4vh}
+#title img{width:min(62vw,33vh,270px);aspect-ratio:1;border-radius:22%;box-shadow:0 0 0 3px #e8b45a,0 0 0 7px #3a1418,0 12px 34px #000a,0 0 46px #ff8a3a55;margin-bottom:2.4vh}
 #title h1{font-size:clamp(40px,7.2vh,58px);line-height:1;color:#fff3d0;-webkit-text-stroke:9px #3a0c20;paint-order:stroke fill}
 #title span{margin-top:auto;font-size:21px;text-shadow:0 2px 6px #000;animation:tap 1.8s ease-in-out infinite}@keyframes tap{50%{opacity:.35}}
 #inn{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px max(14px,env(safe-area-inset-bottom));pointer-events:none}#inn button{pointer-events:auto}
@@ -612,7 +612,7 @@ body.inLobby{overflow:hidden}
   <div class="seg" id="speed" role="group" aria-label="패 나누는 속도"><span>패 나누는 속도</span><button data-v="1">1x</button><button data-v="1.25">1.25x</button><button data-v="2">2x</button></div>
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <div class="ends"><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 2.5</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 2.6</button>
 </div></div>
 <div id="devb" hidden><button id="devm">개발자 메뉴</button><button id="devx">나가기</button></div>
 <div class="sheet" id="dev" role="dialog" aria-modal="true" aria-labelledby="devt" hidden><div><header><h2 id="devt">개발자 모드</h2><button id="devc">닫기</button></header><div id="devIn"></div></div></div>
@@ -2299,7 +2299,7 @@ document.addEventListener('visibilitychange',()=>lobFx.go());
 let campKey='';
 function drawLobby(){
   const o=boss(),jb=S.cls||S.last0,key=[S.gcls,o.k,o.t,S.wp,S.ar,place==='title',jb].join();
-  if(key!==campKey){campKey=key;$('camp').innerHTML=`<svg ${CAMPV}>${campBack(o.k,o.t,place==='title')}</svg><canvas id="campfx"></canvas><svg ${CAMPV}><defs><radialGradient id="LR"><stop stop-color="#ff9a4a" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>${campMan(jb||'warrior')}<ellipse class="rim" cx="600" cy="1060" rx="270" ry="240" fill="url(#LR)"/></svg>`}
+  if(key!==campKey){campKey=key;$('camp').innerHTML=`<svg ${CAMPV}>${campBack(o.k,o.t,place==='title')}</svg><canvas id="campfx"></canvas><svg ${CAMPV}><defs><radialGradient id="LR"><stop stop-color="#ff9a4a" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs><linearGradient id="LG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c0614" stop-opacity="0"/><stop offset=".55" stop-color="#0c0614" stop-opacity=".8"/><stop offset="1" stop-color="#0c0614"/></linearGradient>${place==='title'?'':campMan(jb||'warrior')+'<ellipse class="rim" cx="600" cy="1060" rx="270" ry="240" fill="url(#LR)"/><rect y="1090" width="941" height="172" fill="url(#LG)"/><rect y="1261" width="941" height="411" fill="#0c0614"/>'}</svg>`}
   lobFx.go();
   const down=S.hp<=0,lost=S.bal<1,fresh0=!S.b&&!S.n&&!S.ng&&!S.beat;
   $('lbal').textContent=won(S.bal);
