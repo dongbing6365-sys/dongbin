@@ -699,7 +699,7 @@ body.inLobby{overflow:hidden}
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <h3>저장 관리</h3><p id="svT"></p><div class="svg2"><button class="plain" id="svC">저장 코드 복사</button><button class="plain" id="svL">코드로 불러오기</button><button class="plain" id="svS" hidden>코드 보내기</button><button class="plain" id="svU" hidden>이전 기록 되돌리기</button></div>
   <div class="ends" style="margin-top:14px"><button class="plain" id="story" style="flex-basis:100%;grid-column:1/-1">이야기 다시 보기</button><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 4.6</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 4.7</button>
 </div></div>
 <style>
 .two{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px}.two:not(:has(button:not([hidden]))){display:none}
@@ -776,7 +776,7 @@ body>header{background:linear-gradient(#0a0608d0,#0a060890),url(img/u_iron.webp)
 .spot[data-k=B]::before,.spot[data-k^=B]::before{background-image:url(img/u_gemb.webp)}.spot[data-k=T]::before{background-image:url(img/u_gemt.webp)}.spot.pair::before{width:33px;height:18px;top:-7px}
 .spot strong{font:400 18px/1.25 "MB","Nanum Myeongjo",serif;color:#fff3d4}.spot.pair strong{font-size:13.5px;line-height:1.22}.spot small{color:#ffe6b4;opacity:1}
 .spot em{position:absolute;left:50%;bottom:-5px;translate:-50% 0;white-space:nowrap;z-index:1;background:linear-gradient(#f6e2b0,#cfa75c);border:1px solid #4a2c0c;box-shadow:0 2px 3px #000a;color:#2a1608;text-shadow:none;padding:0 9px}.spot.pair em{right:auto;top:auto;bottom:-12px;font-size:13px;line-height:18px;padding:0 7px}
-.spot:active:not(:disabled){transform:scale(.97)}.spot.hit{box-shadow:none;filter:brightness(1.4) drop-shadow(0 0 7px #ffcf6a) drop-shadow(0 0 2px #ffe9a0);z-index:1}.spot.out{filter:brightness(.55) saturate(.6)}
+.spot:active:not(:disabled){transform:scale(.97)}.spot.hit{box-shadow:none;filter:brightness(1.4) drop-shadow(0 0 7px #ffcf6a) drop-shadow(0 0 2px #ffe9a0);z-index:1}.spot.out{filter:brightness(1.12) drop-shadow(0 0 5px #ffcf6aa0)}.spot.lost{filter:brightness(.5) saturate(.6)}
 .spot.push{filter:brightness(1.25) drop-shadow(0 0 7px #6ac8ff) drop-shadow(0 0 2px #d8f2ff);z-index:1}.spot.pair{grid-column:span 4!important;height:46px!important;padding:5px 3px 3px!important}.spot.pair small{line-height:1.15}.spot:not(.pair){height:64px}#bets{row-gap:9px;column-gap:8px}
 .spot.ban{background:none!important;opacity:1;filter:grayscale(1) brightness(.5)}
 .point{box-shadow:0 0 0 3px #ffd36a,0 0 14px #ffb03a!important}
@@ -1127,7 +1127,7 @@ function advise(){
   return{k,v,t:need<=m?'최소로 걸어도 보스를 잡을 수 있어요':low?'최소 베팅만 걸고 아껴요':bo>1?'피해가 커지는 판이라 조금 더 걸어요':wkS<1?`'${sk}' 때문에 피해가 줄어서 적게 가요`:part<.5?'돈이 많이 줄었으니 작게 버텨요':`가진 돈의 ${Math.max(1,Math.round(v/S.bal*100))}%만 걸어요`};
 }
 function putAdv(){
-  if(busy||easy())return;document.querySelectorAll('.hit,.out,.push').forEach(e=>e.classList.remove('hit','out','push'));
+  if(busy||easy())return;document.querySelectorAll('.spot').forEach(e=>e.classList.remove('hit','out','push','lost'));
   const a=advise();S.stack=a.v?[[a.k,a.v]]:[];advOn=true;if(a.v)snd(chipPut);save();draw();if(!a.v){advOn=true;$('adv').classList.add('on')}
   info(a.v?`추천: ${NAME[a.k]} ${won(a.v)} · ${a.t}`:`추천: 쉬기 · ${a.t}`,true);
 }
@@ -2065,7 +2065,7 @@ const face=c=>{const s=c/13|0,r=['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][c%13];retur
 function mood(m,look=0,down=0){const d=$('mon');d.style.setProperty('--look',look);d.style.setProperty('--down',down)}
 function clearHands(){
   for(const id of ['hp','hb']){const e=$(id);e.classList.remove('win');e.querySelector('.pt').textContent='–';e.querySelector('.cards').innerHTML='<div class="slot"></div><div class="slot"></div>'}
-  document.querySelectorAll('.hit,.out,.push').forEach(e=>e.classList.remove('hit','out','push'));
+  document.querySelectorAll('.spot').forEach(e=>e.classList.remove('hit','out','push','lost'));
 }
 function put(id){
   const box=$(id).querySelector('.cards'),slot=box.querySelector('.slot'),x='<div class="card back" role="img" aria-label="뒤집힌 카드"></div>';
@@ -2230,10 +2230,13 @@ async function deal0(){
   await wait(350);
   if(r.w!=='B')$('hp').classList.add('win');if(r.w!=='P')$('hb').classList.add('win');
   $('s'+r.w).classList.add('hit');for(const k of SIDE)if(payout({[k]:100},r)>100)$('s'+k).classList.add(b[k]?'hit':'out');
-  for(const k in b){const x=gainOf(k,b,r);if(x>0)floatNum('s'+k,'+'+num(x),'#ffe08a');else if(!x){$('s'+k).classList.add('push');floatNum('s'+k,'원금 반환','#a8e0ff');flyChips('s'+k,7)}}
+  for(const k in b){const x=gainOf(k,b,r);if(x>0)floatNum('s'+k,'+'+num(x),'#ffe08a');else if(x<0)$('s'+k).classList.add('lost');else if(!x){$('s'+k).classList.add('push');floatNum('s'+k,'원금 반환','#a8e0ff');flyChips('s'+k,7)}}
   const net=back-stake,side=sideWin(b,r),nmOf=k=>SPOTS.find(x=>x[0]===k)[1],sg=x=>(x<0?'−':'+')+won(Math.abs(x)),ks=Object.keys(b);
   const pair=ks.length>1?ks.map(k=>{const x=gainOf(k,b,r);return `${nmOf(k)} ${x?sg(x):'원금 반환'}`}).join(', '):[['pp','PP'],['bp','BP']].filter(([q])=>r[q]).map(([,k])=>nmOf(k)+(b[k]?' 적중':' 나옴')).join(', ');
-  const res=net>0&&ks.length>1?`${r.w==='T'?'타이':NAME[r.w]+' 승'} · ${pair} · 모두 ${won(back)} 받음`:`${r.w==='T'?'타이':NAME[r.w]+' 승'}${pair?' · '+pair:''} · ${ks.length>1?'합계 ':''}${net>0?'+'+won(net):net<0?'−'+won(-net):stake?`원금 ${won(back)} 돌려받음`:'구경한 판'}`;mood('');
+  const x9=sum(r.p),y9=sum(r.b),nt=r.p.length===2&&r.b.length===2&&(x9>7||y9>7),wn=(nt?`내추럴 ${Math.max(x9,y9)}점! `:'')+(r.w==='T'?'타이':NAME[r.w]+' 승');
+  /* 보너스가 왜 그렇게 됐는지 한마디 */
+  const bk=b.PB&&r.w!=='B'?'P':b.BB&&r.w!=='P'?'B':'',bo=!bk?'':nt?(r.w==='T'?' (내추럴 비김은 보너스 반환)':' (내추럴 승은 보너스 1배)'):r.w!=='T'&&Math.abs(x9-y9)<4?` (${Math.abs(x9-y9)}점 차, 보너스는 4점 차부터)`:r.w!=='T'?` (${Math.abs(x9-y9)}점 차 보너스 ${bonusOf(r,bk)}배)`:'';
+  const res=(net>0&&ks.length>1?`${wn} · ${pair} · 모두 ${won(back)} 받음`:`${wn}${pair?' · '+pair:''} · ${ks.length>1?'합계 ':''}${net>0?'+'+won(net):net<0?'−'+won(-net):stake?`원금 ${won(back)} 돌려받음`:'구경한 판'}`)+bo;mood('');
   const quip=easy()?'':V(!stake?'watch':net>0?'win':net<0?'lose':'tie'),told=()=>easy()?info(res,net>0):say(quip,net>0,res);told();
   if(net>0){snd(chipWin);flyChips('s'+(b[r.w]?r.w:SIDE.find(k=>gainOf(k,b,r)>0)))}else if(side){snd(chipWin);flyChips('s'+SIDE.find(k=>gainOf(k,b,r)>0))}else if(back)snd(chipPut);
   shown.bal=after;shown.bets={};draw();
@@ -2294,7 +2297,7 @@ $('bets').onclick=e=>{
   const k0=t.dataset.k,opp=k0==='P'?'B':k0==='B'?'P':'',moved=opp&&bets()[opp];if(moved)S.stack=S.stack.filter(x=>x[0]!==opp);
   const free=S.bal-total(),amt=Math.min(S.chip,free);
   if(amt<1){easy()?say('이미 가진 돈을 전부 걸었어요. 카드 받기를 눌러 주세요'):say('더 나올 것도 없으면서!',false,"전부 걸었어요. '카드 받기'를 누르세요");return}
-  document.querySelectorAll('.hit,.out,.push').forEach(e=>e.classList.remove('hit','out','push'));
+  document.querySelectorAll('.spot').forEach(e=>e.classList.remove('hit','out','push','lost'));
   S.stack.push([t.dataset.k,amt]);const all=amt===free;snd(chipPut);if(all){snd(chipPut,.13);snd(chipPut,.26)}
   betSay(all,moved?`${NAME[opp]}에 건 칩은 돌려받았어요`:'');save();draw();
 };
