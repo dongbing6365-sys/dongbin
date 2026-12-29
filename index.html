@@ -402,7 +402,7 @@ body.hurry #flash{opacity:.55;animation:hur 1s infinite}@keyframes hur{50%{opaci
     <div class="ask" id="ask1"></div>
     <button id="openRoad">그림 보기</button><button id="openLed">가계부</button><button id="openBook">도감·업적</button><button id="openShop"></button>
   </div>
-  <div class="dock" id="dock" hidden><section id="coach" aria-live="polite" hidden></section><div class="chips" id="chips" role="group" aria-label="칩 선택"></div><div class="dk"><button id="adv">추천 배팅</button><button id="advS" aria-label="추천 방식 바꾸기"></button><button id="deal">카드 받기</button></div></div>
+  <div class="dock" id="dock" hidden><section id="coach" aria-live="polite" hidden></section><div class="chips" id="chips" role="group" aria-label="칩 선택"></div><div class="dk"><button id="adv">AI 추천</button><button id="advS" aria-label="추천 방식 바꾸기"></button><button id="deal">카드 받기</button></div></div>
 </div>
 
 <style>
@@ -680,7 +680,7 @@ body.inLobby{overflow:hidden}
 <div class="sheet" id="rs" role="dialog" aria-modal="true" aria-labelledby="rst" hidden><div>
   <header><h2 id="rst">그림 한눈에 보기</h2><button data-close>닫기</button></header>
   <div class="ask" id="ask2"></div><p>플이나 뱅을 누르면, 다음에 그쪽이 나올 때 그려질 자리가 깜빡여요. 다음 결과를 알려 주는 건 아니에요.</p>
-  <div class="bar" id="bar2"></div><p id="noRoad">아직 기록이 없어요. 한 판을 하거나 구경하면 여기에 그려져요.</p>
+  <div class="bar" id="bar2"></div><p id="readP" class="readp"></p><p id="noRoad">아직 기록이 없어요. 한 판을 하거나 구경하면 여기에 그려져요.</p>
   <p id="smk">연막 때문에 그림이 보이지 않아요. 연막이 걷히면 다시 볼 수 있어요.</p>
   <div id="slot"></div>
 </div></div>
@@ -699,7 +699,7 @@ body.inLobby{overflow:hidden}
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <h3>저장 관리</h3><p id="svT"></p><div class="svg2"><button class="plain" id="svC">저장 코드 복사</button><button class="plain" id="svL">코드로 불러오기</button><button class="plain" id="svS" hidden>코드 보내기</button><button class="plain" id="svU" hidden>이전 기록 되돌리기</button></div>
   <div class="ends" style="margin-top:14px"><button class="plain" id="story" style="flex-basis:100%;grid-column:1/-1">이야기 다시 보기</button><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 4.7</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 4.8</button>
 </div></div>
 <style>
 .two{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px}.two:not(:has(button:not([hidden]))){display:none}
@@ -776,7 +776,7 @@ body>header{background:linear-gradient(#0a0608d0,#0a060890),url(img/u_iron.webp)
 .spot[data-k=B]::before,.spot[data-k^=B]::before{background-image:url(img/u_gemb.webp)}.spot[data-k=T]::before{background-image:url(img/u_gemt.webp)}.spot.pair::before{width:33px;height:18px;top:-7px}
 .spot strong{font:400 18px/1.25 "MB","Nanum Myeongjo",serif;color:#fff3d4}.spot.pair strong{font-size:13.5px;line-height:1.22}.spot small{color:#ffe6b4;opacity:1}
 .spot em{position:absolute;left:50%;bottom:-5px;translate:-50% 0;white-space:nowrap;z-index:1;background:linear-gradient(#f6e2b0,#cfa75c);border:1px solid #4a2c0c;box-shadow:0 2px 3px #000a;color:#2a1608;text-shadow:none;padding:0 9px}.spot.pair em{right:auto;top:auto;bottom:-12px;font-size:13px;line-height:18px;padding:0 7px}
-.spot:active:not(:disabled){transform:scale(.97)}.spot.hit{box-shadow:none;filter:brightness(1.4) drop-shadow(0 0 7px #ffcf6a) drop-shadow(0 0 2px #ffe9a0);z-index:1}.spot.out{filter:brightness(1.12) drop-shadow(0 0 5px #ffcf6aa0)}.spot.lost{filter:brightness(.5) saturate(.6)}
+.spot:active:not(:disabled){transform:scale(.97)}.spot.hit{box-shadow:none;filter:brightness(1.4) drop-shadow(0 0 7px #ffcf6a) drop-shadow(0 0 2px #ffe9a0);z-index:1}.spot.out{filter:brightness(1.12) drop-shadow(0 0 5px #ffcf6aa0)}.readp{margin:8px 0;padding:9px 12px;border:1px solid #c9a04a88;border-radius:9px;background:#0006;font-size:15px;line-height:1.45}.readp>b:first-child{display:block;color:#ffd36a;font-size:17px}.readp b.P{color:#8fc0ff}.readp b.B{color:#ff9a8a}.readp small{display:block;opacity:.75;font-size:12.5px}.spot.lost{filter:brightness(.5) saturate(.6)}
 .spot.push{filter:brightness(1.25) drop-shadow(0 0 7px #6ac8ff) drop-shadow(0 0 2px #d8f2ff);z-index:1}.spot.pair{grid-column:span 4!important;height:46px!important;padding:5px 3px 3px!important}.spot.pair small{line-height:1.15}.spot:not(.pair){height:64px}#bets{row-gap:9px;column-gap:8px}
 .spot.ban{background:none!important;opacity:1;filter:grayscale(1) brightness(.5)}
 .point{box-shadow:0 0 0 3px #ffd36a,0 0 14px #ffb03a!important}
@@ -1115,21 +1115,55 @@ function drawLed(){
 }
 /* --- 추천 배팅 --- 공개된 확률과 지금 상황(돈, 보스 체력, 스킬)만 봄. 나올 카드는 보지 않음.
    비율은 모의 실험으로 고름: 한 판에 가진 돈의 5~16%를 걸 때 가장 오래 버팀 */
+/* --- 그림 읽기 --- 지난 결과가 만든 모양만 보고 사람들이 말하는 그림 이름을 붙이고 다음 쪽을 고름.
+   카드는 매번 따로 나오므로 맞힐 확률을 높여 주지는 않음. 섞어 둔 카드(S.shoe)는 절대 보지 않음 */
+function readRoad(h){
+  const R=[];for(const w of h)if(w!=='T'){const q=R.at(-1);q&&q.w===w?q.n++:R.push({w,n:1})}
+  if(!R.length)return null;
+  const c=R.at(-1),op=c.w==='P'?'B':'P',old=R.slice(0,-1),L=[],add=(k,s,n,t)=>L.push({k,s,n,t}),tail=n=>{let q=0;for(let i=old.length-1;i>=0&&old[i].n===n;i--)q++;return q},N9=k=>k==='P'?'플레이어':'뱅커';
+  if(c.n>=4)add(c.w,2.6+Math.min(4,c.n-4)*.4,'장줄',`${N9(c.w)}가 ${c.n}번 이어진 줄을 따라가요`);
+  const one=tail(1)+1;if(c.n===1&&one>=4)add(op,2.4+Math.min(4,one-4)*.4,'퐁당',`한 번씩 ${one}번 번갈아 나왔어요`);else if(c.n===1&&one===3)add(op,1.6,'퐁당 조짐','번갈아 나오기 시작했어요');
+  for(const [n,nm] of [[2,'투싸'],[3,'쓰리싸'],[4,'포싸']]){const q=tail(n);if(q>=2&&c.n<=n)add(c.n<n?c.w:op,2.3+Math.min(3,q-2)*.4,nm,c.n<n?`${n}개씩 ${q}번 나왔으니 ${n}개를 채울 차례예요`:`${n}개를 채웠으니 바뀔 차례예요`)}
+  const [a,b,d]=[old.at(-1)?.n,old.at(-2)?.n,old.at(-3)?.n];
+  if(a&&b&&d&&a!==b&&a===d&&Math.max(a,b)<=3&&c.n<=b)add(c.n<b?c.w:op,1.9,Math.max(a,b)===2?'투원':`${Math.max(a,b)} 대 ${Math.min(a,b)} 그림`,`${d}개, ${b}개, ${a}개로 되풀이돼요`);
+  /* 한쪽만 줄이 붙는 그림 */
+  const me=old.filter(x=>x.w===c.w).slice(-3),ot=old.filter(x=>x.w!==c.w).slice(-3);
+  if(c.n===1&&me.length===3&&me.every(x=>x.n>1)&&ot.length===3&&ot.every(x=>x.n===1))add(c.w,1.7,'한쪽 붙기',`${N9(c.w)}만 나오면 이어졌어요`);
+  if(c.n===1&&ot.length===3&&ot.every(x=>x.n>1)&&me.length===3&&me.every(x=>x.n===1))add(op,1.7,'한쪽 붙기',`${N9(op)}만 나오면 이어졌어요`);
+  /* 중국점: 다음 칸이 빨강(규칙적)이 많이 되는 쪽 */
+  const A9=roadsOf(h),red=k=>{const z=roadsOf([...h,k]);let n=0;for(const g of ['cn1','cn2','cn3'])if(z[g].length>A9[g].length&&z[g].at(-1).w==='B')n++;return n},rp=red('P'),rb=red('B');
+  if(Math.abs(rp-rb)>=2){const k=rp>rb?'P':'B';add(k,Math.abs(rp-rb)*.5,'중국점',`${N9(k)}가 나오면 중국점 ${Math.max(rp,rb)}군데가 빨강이에요`)}
+  /* 육매: 같은 줄에 세 번 연달아 */
+  const i=h.length,e=h[i-6];if(e&&e!=='T'&&e===h[i-12]&&e===h[i-18])add(e,.8,'육매',`육매 같은 줄에 ${N9(e)}가 3번 이어졌어요`);
+  add(c.n===1&&old.length&&old.at(-1).n===1?op:c.w,.3,'','');
+  const s=k=>L.filter(x=>x.k===k).reduce((q,x)=>q+x.s,0),k=s('P')>s('B')?'P':'B',top=L.filter(x=>x.k===k).sort((x,y)=>y.s-x.s)[0];
+  return{k,s:Math.abs(s('P')-s('B')),n:top.n,t:top.t};
+}
 const ADV={safe:['안전',.07,.15],mid:['보통',.13,.25],bold:['공격',.25,.45]};let advOn=false;
 function advise(){
   const o=boss(),e=S.eff,[,f0,fin]=ADV[S.adv||'mid'],m=minBet(),up=1+atkUp(),wk=weakOf(e)*(S.cur==='dull'?.8:1)*(S.lsw&&lg('sword')?3:1),wkS=weakOf(e),u=S.uon,bo=(S.rage?potM():1)*(u?S.cls==='warrior'?3:S.cls==='archer'?2.7:S.cls==='alchemist'?1.5:1.2:1),sk=e?SK[e.id][0]:'',big=x=>MORE[x]>=.12||x==='charm'||x==='lure';
   const un=S.bal>=2e6?10**(Math.floor(Math.log10(S.bal))-2):1000,fl=x=>Math.max(un,Math.round(x/un)*un);
-  if(m>=S.bal)return{k:banned(e,'B')?'P':'B',v:S.bal,t:'최소 베팅이 남은 돈보다 커서 다 걸 수밖에 없어요'};
-  if(S.wt>0&&e&&bo===1&&(wkS<=.5||big(e.id)||big(e.two)))return{k:'',v:0,t:`'${sk}' 스킬이 있어서 이번 판은 쉬는 게 좋아요`};
-  const k=banned(e,'B')?'P':'B',need=wk?Math.ceil(S.hp/(up*wk*bo*(k==='B'?.95:1))/un)*un:1e15,part=S.bal/Math.max(1,S.ck[o.r]||START);
-  if(need<=S.bal*fin&&need>=m)return{k,v:fl(need),t:'이번에 이기면 보스를 잡아요!'};
+  /* 어느 쪽: 그림을 읽음. 연막 등으로 그림이 안 보이면 읽지 않음 */
+  const hid=HIDE(e)&&!S.gear.eye,rd=hid?null:readRoad(S.hist),free=['P','B'].filter(x=>!banned(e,x)),k0=rd?rd.k:S.b%2?'P':'B',k=free.includes(k0)?k0:free[0],same=k===k0;
+  const pat=hid?'그림이 안 보여요':!rd?'첫 판이라 그림이 없어요':!same?`${NAME[k0]}에 못 걸어서 반대쪽`:rd.n?`${rd.n}! ${rd.t}`:'뚜렷한 그림이 없어 흐름을 따라가요';
+  if(m>=S.bal)return{k,v:S.bal,pat,side:[],t:'최소 베팅이 남은 돈보다 커서 다 걸 수밖에 없어요'};
+  if(S.wt>0&&e&&bo===1&&(wkS<=.5||big(e.id)||big(e.two)))return{k:'',v:0,side:[],t:`'${sk}' 스킬이 있어서 이번 판은 쉬는 게 좋아요`};
+  const need=wk?Math.ceil(S.hp/(up*wk*bo*(k==='B'?.95:1))/un)*un:1e15,part=S.bal/Math.max(1,S.ck[o.r]||START);
+  if(need<=S.bal*fin&&need>=m)return{k,v:fl(need),pat,side:[],t:'이번에 이기면 보스를 잡아요!'};
   let v=S.bal*f0*(bo>1?1.5:1)*(wkS<1?.6:1);const low=v<=m;v=Math.min(S.bal,Math.max(m,fl(Math.min(Math.max(m,v),Math.max(m,need)))));
-  return{k,v,t:need<=m?'최소로 걸어도 보스를 잡을 수 있어요':low?'최소 베팅만 걸고 아껴요':bo>1?'피해가 커지는 판이라 조금 더 걸어요':wkS<1?`'${sk}' 때문에 피해가 줄어서 적게 가요`:part<.5?'돈이 많이 줄었으니 작게 버텨요':`가진 돈의 ${Math.max(1,Math.round(v/S.bal*100))}%만 걸어요`};
+  /* 작은 칸: 보통은 그림이 뚜렷할 때만, 공격은 자주. 카지노 몫이 커서 전체의 일부만 */
+  const side=[],md=S.adv||'mid',str=rd&&same?rd.s:0,rc=(S.sd||[]).slice(-8),pn=rc.filter(x=>x&1).length,bn=rc.filter(x=>x&2).length,put=(q,f)=>{const x=Math.max(un,Math.floor(v*f/un)*un);if(v-side.reduce((z,y)=>z+y[1],0)-x>=Math.max(un,v*.6))side.push([q,x])};
+  if(md!=='safe'&&!low){
+    if(md==='bold'?str>=1||S.n%3===1:str>=2.3)put(k+'B',(md==='bold'?.2:.12)*(k==='B'?.7:1));
+    const hot=md==='bold'?1:2;if(pn+bn>=hot&&(pn>=hot||bn>=hot))put(pn&&bn&&pn===bn?'EP':pn>bn?'PP':'BP',md==='bold'?.1:.06);
+  }
+  return{k,v,pat,side,t:need<=m?'최소로 걸어도 보스를 잡을 수 있어요':low?'최소 베팅만 걸고 아껴요':bo>1?'피해가 커지는 판이라 조금 더 걸어요':wkS<1?`'${sk}' 때문에 피해가 줄어서 적게 가요`:part<.5?'돈이 많이 줄었으니 작게 버텨요':`가진 돈의 ${Math.max(1,Math.round(v/S.bal*100))}%`};
 }
+const advBets=a=>a.v?[[a.k,a.v-a.side.reduce((q,x)=>q+x[1],0)],...a.side]:[];
 function putAdv(){
   if(busy||easy())return;document.querySelectorAll('.spot').forEach(e=>e.classList.remove('hit','out','push','lost'));
-  const a=advise();S.stack=a.v?[[a.k,a.v]]:[];advOn=true;if(a.v)snd(chipPut);save();draw();if(!a.v){advOn=true;$('adv').classList.add('on')}
-  info(a.v?`추천: ${NAME[a.k]} ${won(a.v)} · ${a.t}`:`추천: 쉬기 · ${a.t}`,true);
+  const a=advise();S.stack=advBets(a);advOn=true;if(a.v)snd(chipPut);save();draw();if(!a.v){advOn=true;$('adv').classList.add('on')}
+  info(a.v?`${a.pat} → ${S.stack.map(([k])=>SPOTS.find(x=>x[0]===k)[1]).join(' + ')} ${won(a.v)} (${a.t})`:`추천: 쉬기 · ${a.t}`,true);
 }
 /* --- 궁극기 --- */
 const ULT={warrior:['천붕참','걸린 스킬을 깨고, 다음에 이기면 피해가 3배예요'],gambler:['운명의 쇼다운','연승이 바로 2 오르고, 다음에 져도 연승이 안 끊겨요'],cleric:['여명의 기적','걸린 스킬을 없애고, 다음 2판 동안 지면 잃은 돈의 절반을 돌려받아요'],
@@ -1138,7 +1172,7 @@ archer:['폭풍의 화살','다음에 이기면 화살 3발로 피해를 3번 �
 const UCH={cleric:.45,archer:.8,alchemist:.8,fighter:.9};
 const charge=n=>{if(!S.uon)S.ult=Math.min(100,(S.ult||0)+Math.round(n*(has('bolt')?1.5:1)*(UCH[S.cls]||1)*(S.cur==='dry'?.5:1)))};
 const MINX={roar:2,charm:3,song:2,lure:3},minBet=()=>S.mode==='easy'?0:boss().min*Math.max(MINX[S.eff?.id]||1,MINX[S.eff?.two]||1);
-function setBoss(i,bal){S.b=i;const o=bossAt(i);if(S.inf){S.infB=Math.max(S.infB||0,i+1);for(const n of [10,20,30])if(i>=n)win1('inf'+n)}Object.assign(S,{lmk:0,revd:false,wt:wmax(o),hp:o.hp,bal,eff:null,cd:gap(o),rot:0,win:0,lose:0,aim:0,grit:0,shoe:newShoe(),hist:[],n:0,cnt:{P:0,B:0,T:0},peak:bal,stack:[]});if(o.t===0||o.r===4||S.ck[o.r]===undefined)S.ck[o.r]=Math.max(startBal(),bal)}
+function setBoss(i,bal){S.b=i;const o=bossAt(i);if(S.inf){S.infB=Math.max(S.infB||0,i+1);for(const n of [10,20,30])if(i>=n)win1('inf'+n)}Object.assign(S,{lmk:0,revd:false,wt:wmax(o),hp:o.hp,bal,eff:null,cd:gap(o),rot:0,win:0,lose:0,aim:0,grit:0,shoe:newShoe(),hist:[],sd:[],n:0,cnt:{P:0,B:0,T:0},peak:bal,stack:[]});if(o.t===0||o.r===4||S.ck[o.r]===undefined)S.ck[o.r]=Math.max(startBal(),bal)}
 /* 카드 결과가 정해진 뒤에만 부름. 돈과 체력을 정리하고 보여줄 일을 돌려줌 */
 /* 리치 왕: 한 번 되살아남 */
 function riseUp(ev){if(S.hp>0||S.revd||!pass(boss()).includes('revive'))return;S.revd=true;S.hp=Math.round(boss().hp*.25);ev.push({a:'cast',heal:S.hp,q:'죽음 따위가… 나를 막을 줄 알았나?',t:`되살아나기! 체력 ${won(S.hp)}`})}
@@ -1224,7 +1258,7 @@ function settle(net,stake,r,b={}){
 /* 칸 하나에서 딴 돈. 잃으면 음수 */
 const gainOf=(k,b,r)=>b[k]?payout({[k]:b[k]},r)-b[k]:0,SIDE=['PP','EP','BP','PB','PF','BB'],PAIRS=['PP','BP','EP','PF'],sideWin=(b,r)=>r?SIDE.reduce((a,k)=>a+Math.max(0,gainOf(k,b,r)),0):0;
 const effText=e=>eff1(e)+(e.two?` + ${SK[e.two][0]}: ${eff1({id:e.two})}`:''),eff2=x=>({curse:'피해 30% 줄고, 5% 더 잃음',heat:'이겨도 져도 2배',dark:'그림 숨김, 5% 더 잃음',mist:'그림 숨김, 피해 30% 줄음',feast:'내가 잃은 만큼 회복',drain:'잃은 돈 절반만큼 회복',regen:'지면 보스 5% 회복',bless:'판마다 보스 3% 회복',holy:'다음 피해 70% 막음',web:'플레이어, 뱅커만 가능',bag:'이기면 보너스',rush:''})[x]??(WEAK[x]?`보스 피해 ${Math.round(100-WEAK[x][0]*100)}% 줄음`:MORE[x]?`지면 ${Math.round(MORE[x]*100)}% 더 잃음`:eff1({id:x,ban:S.eff?.ban})),eff1=e=>e.id==='rush'?`${Math.ceil(e.tm)}초 안에 걸어야 해요`:e.id==='quake'||e.id==='grip'?`다음 판은 ${e.ban==='P'?'플레이어':'뱅커'}에 걸 수 없어요`:['roar','charm','song','lure'].includes(e.id)?`최소 베팅이 ${won(minBet())}이 돼요`:SK[e.id][1];
-const game=m=>({bal:m==='easy'?EASY:START,shoe:newShoe(),hist:[],n:0,cnt:{P:0,B:0,T:0},peak:m==='easy'?EASY:START,last:null,chip:1000,stack:[],b:0,hp:SLOT[0].hp,line:newLine(),ng:0,mul:1,st0:0,pact:0,cur:'',beat:0,revd:false,ck:[START],eff:null,cd:2,rot:0,win:0,lose:0,coin:COIN0,drop:0,wp:0,ar:0,gear:{},inv:{bomb:0,pot:0,pure:0,rev:0},up:{},rage:false,cls:null,inf:false,keep:null,buff:0,evs:mix([0,1,2]),evn:0,rv:false,lrv:-1,lsw:false,lsh:false,llc:0,rn:0,top:START,bet:0,ult:0,uon:false,aim:0,grit:0,rel:[],relN:0,relO:null,wt:5});
+const game=m=>({bal:m==='easy'?EASY:START,shoe:newShoe(),hist:[],sd:[],n:0,cnt:{P:0,B:0,T:0},peak:m==='easy'?EASY:START,last:null,chip:1000,stack:[],b:0,hp:SLOT[0].hp,line:newLine(),ng:0,mul:1,st0:0,pact:0,cur:'',beat:0,revd:false,ck:[START],eff:null,cd:2,rot:0,win:0,lose:0,coin:COIN0,drop:0,wp:0,ar:0,gear:{},inv:{bomb:0,pot:0,pure:0,rev:0},up:{},rage:false,cls:null,inf:false,keep:null,buff:0,evs:mix([0,1,2]),evn:0,rv:false,lrv:-1,lsw:false,lsh:false,llc:0,rn:0,top:START,bet:0,ult:0,uon:false,aim:0,grit:0,rel:[],relN:0,relO:null,wt:5});
 /* 모드마다 게임을 따로 보관. step: 초보자 실습 단계(3이면 끝) */
 const fresh=()=>({...game('normal'),led:null,adv:'mid',leg:[],lq:'',lpt:0,lnew:'',ts:0,seals:{},mode:'normal',other:null,picked:false,step:0,tips:true,speed:1,tut:false,last0:null,pro:false,gcls:null,deaths:0,infB:0,hn:null,ach:{},dex:{},sq:true,mus:true,sfx:true,mv:100,sv:100,v:11});
 const easy=()=>S.mode==='easy',goal=()=>GOAL;
@@ -1730,7 +1764,7 @@ function quizGo(i=0){
 /* 첫 보스전 안내: 그 상황이 처음 왔을 때 한 번씩만 */
 const HINTS=[['go',()=>1,'첫 보스전이에요!','이기면 <b>딴 돈만큼</b> 보스 체력이 깎이고, 지면 건 돈을 잃어요. 돈이 0원이 되기 전에 체력을 0으로 만드세요.','sP'],
 ['skill',()=>S.eff,'보스가 스킬을 썼어요','카드와 승률은 안 바뀌고 돈이나 체력에만 영향을 줘요. 보스 아래 칸을 누르면 스킬 설명을 볼 수 있어요. 위험하면 적게 걸어도 돼요.','skb'],
-['adv',()=>S.n>=1,'얼마를 걸지 모르겠나요?','<b>추천 배팅</b>을 누르면 지금 상황에 맞는 금액을 올려 줘요. 옆의 버튼으로 안전, 보통, 공격을 바꿀 수 있어요. 이기는 쪽을 맞히는 건 아니에요.','adv'],
+['adv',()=>S.n>=1,'얼마를 걸지 모르겠나요?','<b>AI 추천</b>을 누르면 그림판을 읽고 쪽과 금액을 골라 줘요. 옆의 버튼으로 안전, 보통, 공격을 바꿀 수 있어요. 이기는 쪽을 맞히는 건 아니에요.','adv'],
 ['watch',()=>S.n>=2,'잠깐 쉬어 가기',"칩을 안 걸고 '보기만'을 누르면 돈을 안 잃고 넘길 수 있어요. 횟수가 정해져 있고, 다 쓴 다음에도 쉬면 보스가 체력을 회복하거나 돈을 뺏어 가요.",'deal'],
 ['ult',()=>S.ult>=100&&!S.uon,'궁극기가 가득 찼어요','누르면 바로 쓸 수 있어요. 직업마다 효과가 달라요.','ult'],
 ['item',()=>Object.values(S.inv).some(Boolean),'소모품을 얻었어요','상점과 가방을 열어서 싸움 중에 쓸 수 있어요. 큰 보스에게 아껴 두면 좋아요.','openShop'],
@@ -2057,6 +2091,7 @@ function drawRoads(){
   $('stat').textContent=S.n?`총 ${S.n}판 · 최고 보유 금액 ${won(S.peak)}`:'';
   $('bar').innerHTML=['P','T','B'].filter(k=>c[k]).map(k=>`<div class="${k}" style="flex:${c[k]} 0 34px">${c[k]/S.n>.24?NAME[k]+' ':''}${c[k]}</div>`).join('');
   for(const g in R)$(g).innerHTML=R[g].map(x=>cellOf(x)).join('');
+  {const q=!easy()&&HIDE(S.eff)&&!S.gear.eye?null:readRoad(h);$('readP').hidden=!q;if(q)$('readP').innerHTML=`<b>AI가 본 그림: ${q.n||'뚜렷한 그림 없음'}</b>${q.t?q.t+'. ':''}다음은 <b class="${q.k}">${NAME[q.k]}</b> 쪽으로 봐요.<small>재미로 보는 그림이에요. 나올 확률은 매번 같아요.</small>`}
   $('bar2').innerHTML=$('bar').innerHTML;$('bar2').hidden=!S.n;$('noRoad').hidden=h.length>0;drawAsk();scrollRoads();
 }
 function scrollRoads(){for(const g of ['bead','big','cn1','cn2','cn3'])$(g).parentNode.scrollLeft=1e6}
@@ -2194,11 +2229,11 @@ async function deal0(){
     if(total()<minBet()&&total()<S.bal){say('푼돈은 안 받는다! 더 걸어라!',false,`최소 ${won(minBet())}부터 걸 수 있어요`);return}
   }
   const b=bets(),stake=total(),had0=S.bal;let mix=false;
-  if(S.shoe.length<16){S.shoe=newShoe();S.hist=[];mix=true}
+  if(S.shoe.length<16){S.shoe=newShoe();S.hist=[];S.sd=[];mix=true}
   const r=playRound(S.shoe),back=payout(b,r);
   shown={bets:b,bal:S.bal-stake,hp:easy()?GOAL-S.bal:S.hp,eff:S.eff&&{...S.eff}};busy=true;
   /* 결과를 먼저 저장해서 도중에 닫아도 판이 유지됨 */
-  if(stake)S.last=S.stack;S.stack=[];S.bal+=back-stake;S.hist.push(r.w);S.n++;S.cnt[r.w]++;const after=S.bal,ev=easy()?[]:settle(back-stake,stake,r,b);if(!easy()){if(b.T&&r.w==='T')win1('tie');if(PAIRS.some(k=>gainOf(k,b,r)>0))win1('pair');if(b.PB&&bonusOf(r,'P')>=10||b.BB&&bonusOf(r,'B')>=10)win1('bonus')}if(!easy())book(b,r,stake,back-stake,had0);S.peak=Math.max(S.peak,S.bal);save();
+  if(stake)S.last=S.stack;S.stack=[];S.bal+=back-stake;S.hist.push(r.w);(S.sd=S.sd||[]).push((r.pp?1:0)+(r.bp?2:0));S.n++;S.cnt[r.w]++;const after=S.bal,ev=easy()?[]:settle(back-stake,stake,r,b);if(!easy()){if(b.T&&r.w==='T')win1('tie');if(PAIRS.some(k=>gainOf(k,b,r)>0))win1('pair');if(b.PB&&bonusOf(r,'P')>=10||b.BB&&bonusOf(r,'B')>=10)win1('bonus')}if(!easy())book(b,r,stake,back-stake,had0);S.peak=Math.max(S.peak,S.bal);save();
   seeTable();
   if(S.bal<1&&A&&S.mus)songBuf('over').catch(()=>{delete buf.over});
   clearHands();draw();mood('smile');if(easy())say(mix?'카드를 새로 섞을게요':stake?'카드를 나눠요':'이번 판은 구경만 해요');else say(V(stake?'deal':'watch'),false,mix?'카드를 새로 섞는 중':stake?`${Object.keys(b).map(k=>SPOTS.find(x=>x[0]===k)[1]+' '+won(b[k])).join(', ')}`:'이번 판은 구경만 해요');
@@ -2327,7 +2362,7 @@ $('openSet').onclick=e=>sheetOpen('set',e.currentTarget);
 $('openRoad').onclick=e=>{sheetOpen('rs',e.currentTarget);if(!busy)drawRoads();else scrollRoads()};
 $('openLed').onclick=e=>{if(busy)return;drawLed();sheetOpen('led',e.currentTarget)};$('lled').onclick=e=>{drawLed();sheetOpen('led',e.currentTarget)};
 $('ledIn').onclick=e=>{const t=e.target.closest('[data-t]');if(t){ledTab=t.dataset.t;drawLed()}};
-$('adv').onclick=putAdv;$('advS').onclick=()=>{if(busy)return;const l=Object.keys(ADV);S.adv=l[(l.indexOf(S.adv||'mid')+1)%l.length];snd(chipPut);if(advOn)putAdv();else{save();draw();info(`추천 방식: ${ADV[S.adv][0]} · ${{safe:'천천히 오래 버텨요',mid:'가장 무난해요',bold:'빨리 끝내지만 위험해요'}[S.adv]}`)}};
+$('adv').onclick=putAdv;$('advS').onclick=()=>{if(busy)return;const l=Object.keys(ADV);S.adv=l[(l.indexOf(S.adv||'mid')+1)%l.length];snd(chipPut);if(advOn)putAdv();else{save();draw();info(`추천 방식: ${ADV[S.adv][0]} · ${{safe:'작게, 플레이어와 뱅커만 걸어요',mid:'그림이 뚜렷하면 보너스도 걸어요',bold:'크게, 보너스와 페어도 자주 걸어요'}[S.adv]}`)}};
 for(const id of ['ask1','ask2'])$(id).onclick=e=>{const t=e.target.closest('[data-a]');if(!t||busy)return;if($('rs').hidden)sheetOpen('rs',$('openRoad'));foresee(t.dataset.a)};
 for(const id of ['rs','set','shop','book','led'])$(id).onclick=e=>{if(e.target===$(id)||e.target.closest('[data-close]'))shut()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&from)shut()});
