@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Monster baccarat</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -396,13 +396,7 @@ body.hurry #flash{opacity:.55;animation:hur 1s infinite}@keyframes hur{50%{opaci
 #set .fair{font-size:14px;margin:10px 0 0;opacity:.85}
 </style>
 <div class="in">
-  <div class="acts" id="acts">
-    <button id="undo">한 번 취소</button><button id="clear">모두 빼기</button><button id="again">같은 베팅</button>
-    <button id="ult" hidden></button>
-    <div class="ask" id="ask1"></div>
-    <button id="openRoad">그림 보기</button><button id="openLed">가계부</button><button id="openBook">도감·업적</button><button id="openShop"></button>
-  </div>
-  <div class="dock" id="dock" hidden><section id="coach" aria-live="polite" hidden></section><div class="chips" id="chips" role="group" aria-label="칩 선택"></div><div class="dk"><button id="adv">AI 추천</button><button id="advS" aria-label="추천 방식 바꾸기"></button><button id="deal">카드 받기</button></div></div>
+  <div class="dock" id="dock" hidden><section id="coach" aria-live="polite" hidden></section><div class="acts tools" id="acts"><button id="undo" aria-label="한 번 취소">취소</button><button id="clear">모두 빼기</button><button id="again">같은 베팅</button><button id="openRoad">그림 보기</button><button id="ult" hidden></button><button id="moreB">더 보기</button></div><div class="chips" id="chips" role="group" aria-label="칩 선택"></div><div class="dk"><button id="adv">AI 추천</button><button id="advS" aria-label="추천 방식 바꾸기"></button><button id="deal">카드 받기</button></div></div>
 </div>
 
 <style>
@@ -435,7 +429,9 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin-bottom:5px}
 .foot{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px 32px}.foot button{padding-inline:16px}
 .foot p{flex-basis:100%;margin:0;font-size:14px;opacity:.85}
 </style>
-<div class="in">
+<div class="sheet" id="more" role="dialog" aria-modal="true" aria-labelledby="moret" hidden><div>
+  <header><h2 id="moret">더 보기</h2><button data-close>닫기</button></header>
+  <div class="acts mact"><button id="openShop"></button><button id="openLed">가계부</button><button id="openBook">도감·업적</button><div class="ask" id="ask1"></div></div>
   <section class="rec">
     <h2>전적</h2>
     <p id="stat"></p>
@@ -467,7 +463,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin-bottom:5px}
   <div class="foot">
     <p>실제 돈은 쓰이지 않아요. 기록은 이 기기에만 저장돼요.</p>
   </div>
-</div>
+</div></div>
 
 <style>
 #sq{position:fixed;inset:0;z-index:9;background:#0e080afa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 16px;text-align:center;user-select:none;-webkit-user-select:none}
@@ -671,7 +667,7 @@ body.inLobby{overflow:hidden}
 </style>
 <div id="lobby"><div class="camp">
   <div id="camp"></div>
-  <button id="title"><img src="logo.jpg" alt=""><h1>몬스터<br>바카라</h1><span>화면을 누르세요</span></button>
+  <button id="title"><img src="logo.jpg" alt=""><h1>몬스터<br>바카라</h1><span id="ldT">불러오는 중</span><i class="ldb"><b id="ldP"></b></i></button>
   <div id="inn" hidden>
     <div><div class="top2"><div><small>보유 금액 (가상 머니)</small><span class="num" id="lbal"></span><button id="lled">가계부 보기</button></div><button id="lset" aria-label="설정"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="2.8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="8" cy="17" r="2.8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div><p class="own" id="lown"></p></div>
     <div><button id="lgo"><b id="lgo1"></b><span id="lgo2"></span></button><div class="menu"><button id="lshop"><img src="img/i_shop.webp" alt="">상점</button><button id="ldex"><img src="img/i_dex.webp" alt="">도감</button><button id="lach"><img src="img/i_ach.webp" alt="">업적</button><button id="leasy"><img src="img/i_easy.webp" alt="">초보자</button></div><div class="two"><button id="linf" hidden></button><button id="lpac" hidden></button></div></div>
@@ -699,7 +695,7 @@ body.inLobby{overflow:hidden}
   <p class="fair">초보자 모드와 보스전 모두 카드 8벌을 똑같이 무작위로 섞어요. 건 금액, 모드, 보스 스킬에 따라 결과를 바꾸지 않아요.</p>
   <h3>저장 관리</h3><p id="svT"></p><div class="svg2"><button class="plain" id="svC">저장 코드 복사</button><button class="plain" id="svL">코드로 불러오기</button><button class="plain" id="svS" hidden>코드 보내기</button><button class="plain" id="svU" hidden>이전 기록 되돌리기</button></div>
   <div class="ends" style="margin-top:14px"><button class="plain" id="story" style="flex-basis:100%;grid-column:1/-1">이야기 다시 보기</button><button class="plain" id="learn">룰 배우기</button><button class="plain" id="reset">처음부터 다시</button></div>
-  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 4.8</button>
+  <button id="ver" style="display:block;margin:14px auto 0;padding:8px 20px;font-size:13px;opacity:.6">몬스터 바카라 버전 4.9</button>
 </div></div>
 <style>
 .two{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px}.two:not(:has(button:not([hidden]))){display:none}
@@ -895,6 +891,35 @@ body.dealing :is(.chip,.acts button,#deal,.dock button,#goLobby):disabled{opacit
 #boom .trio :is(.zfx,.pic){display:none}#boom .trio .sil{display:inline}#boom .trio{-webkit-mask-image:linear-gradient(#000 74%,#0000);mask-image:linear-gradient(#000 74%,#0000)}#boom .trio>div{height:100%;display:flex;align-items:flex-end}#boom .trio svg{height:auto;aspect-ratio:240/236;scale:calc(var(--h)*1.18);transform-origin:50% 100%}
 .dex .th{width:105px;height:84px;display:block;margin:0 auto 4px;background:url(img/i_book.webp) 0 0/735px 504px}.dex .no .th{filter:brightness(0);opacity:.45}
 @media (prefers-reduced-motion:reduce){.pm *{animation:none!important}}
+
+/* ===== 앱처럼 ===== */
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}textarea,input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img{-webkit-user-drag:none}
+.in{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.sheet>div{overscroll-behavior:contain;padding-bottom:max(18px,env(safe-area-inset-bottom));animation:shUp .26s cubic-bezier(.2,.8,.3,1)}@keyframes shUp{from{transform:translateY(40px);opacity:0}}.sheet{animation:shBg .2s}@keyframes shBg{from{background:#08040600}}
+#veil{position:fixed;inset:0;z-index:60;background:#0a0508;pointer-events:none;opacity:0}
+.tools{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px!important;max-width:620px;margin:auto;padding-top:7px}
+.tools button{min-height:40px;height:40px;padding:0 1px!important;font-size:12.5px;line-height:1.15;word-break:keep-all;border-image-width:11px!important;display:grid;place-content:center;text-align:center}.tools button:disabled{opacity:.45}
+.acts.tools #ult{grid-column:auto;padding:0 1px;font-size:12px;text-align:center;line-height:1.1;border-width:1.5px!important}.tools #ult b{display:block;margin:0;font-size:13px;white-space:nowrap}.tools #ult em{font-size:8px;line-height:1;letter-spacing:0;white-space:nowrap}.tools #ult.full{font-weight:700;color:#fff}
+.tools button:active:not(:disabled),.dk button:active:not(:disabled),.chip:active{transform:translateY(2px);filter:brightness(1.18)}
+.mact{grid-template-columns:1fr 1fr!important;margin:8px 0 4px}#more .rec{padding-block:14px 4px}#more .foot{padding-block:8px 6px}
+html.onev,html.onev body{height:100%;overflow:hidden}html.onev body{padding-bottom:0!important}
+html.onev{--hd:64px;--cd:82px;--s1:62px;--s2:45px;--if:40px}
+html.onev body>header{height:var(--hd);margin-bottom:calc(var(--hd)*-1)}
+html.onev .table{position:fixed;inset:0 0 var(--dock,170px) 0;padding-bottom:9px;overflow:hidden}html.onev .table>.in{height:100%;display:flex;flex-direction:column}
+html.onev .stand{flex:1 1 0;min-height:0;grid-template-rows:auto minmax(0,1fr);padding-top:var(--hd)!important;padding-bottom:8px}
+html.onev #mon{height:min(100%,60vw,330px);align-self:end}html.onev .say{min-height:0;align-content:end!important}
+html.onev .hands,html.onev #info,html.onev .bets{flex:none}html.onev .cards{height:var(--cd)}html.onev #info{height:var(--if);margin:4px 0 5px}
+html.onev #bets{margin-top:7px!important;row-gap:9px}html.onev .spot:not(.pair){height:var(--s1)}html.onev .spot.pair{height:var(--s2)!important}
+html.onev #coach{position:fixed;left:12px;right:12px;top:calc(var(--hd) + 4px);bottom:auto;margin:auto;max-height:46vh;z-index:7;box-shadow:0 8px 30px #000c}
+html.onev .dock .chips{padding:8px 0 7px}
+@media(max-height:799px){html.onev{--hd:56px;--cd:70px;--s1:54px;--s2:42px;--if:36px}html.onev .top{padding-block:4px!important}html.onev .hands{padding-top:12px}html.onev #msg{height:min(76px,56%);font-size:15px;padding:5px 12px!important}html.onev .say{height:100%;align-content:stretch!important;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);padding-bottom:12px!important;padding-top:3px;gap:4px!important}html.onev #msg,html.onev .say #skb{height:100%!important;min-height:0!important;max-height:76px;align-self:end;width:100%}html.onev .dock .dk button{min-height:46px}html.onev .hpbar{padding-block:3px 7px!important}}
+@media(max-height:779px){html.onev{--hd:48px;--cd:58px;--s1:44px;--s2:35px;--if:30px}html.onev #goLobby,html.onev #openSet{min-height:38px;padding-block:2px}html.onev .bal .num{font-size:24px}html.onev .bal small{font-size:12px}html.onev .hpbar{padding-block:0 3px!important}html.onev .hpbar div{height:17px}html.onev .hpbar p{margin-bottom:1px}html.onev .hands{padding-top:8px}html.onev .hand{padding:0 8px}html.onev .hand h2{font-size:15px;line-height:1.2}html.onev .hand .pt{transform:scale(.86)}html.onev .cards{margin-top:1px}html.onev .spot{padding-top:6px!important;line-height:1.12}html.onev .spot strong{font-size:16.5px}html.onev .spot.pair{padding:2px 3px 1px!important;line-height:1.05}html.onev .spot.pair strong{font-size:12.5px;line-height:1.15}html.onev .spot.pair small{font-size:11.5px;line-height:1.05}html.onev #bets{row-gap:7px;margin-top:6px!important}html.onev #info{font-size:13px;line-height:1.15;margin:2px 0 3px}html.onev .stand{padding-bottom:5px}html.onev .table{padding-bottom:7px}html.onev #msg{font-size:14px;line-height:1.25}}
+@media(max-height:779px){.dock{padding-bottom:max(5px,env(safe-area-inset-bottom))}.dock .dk button{min-height:42px}.dock .chips,html.onev .dock .chips{padding:5px 0 5px}.dock .chip{width:40px;font-size:12.5px}.tools{padding-top:5px}.tools button{height:33px;min-height:33px}}
+@media(max-height:799px){html.onev .stand{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}html.onev .say:has(#skb.on){grid-template-rows:minmax(34px,1fr) auto}html.onev .say:has(#skb.on) #msg{font-size:13px;line-height:1.2;padding-block:2px!important}html.onev .say #skb.on{height:auto!important;line-height:1.22}}
+/* 그림이 준비될 때까지 검은 그림자만 */
+#mon.wait>svg,#mon.wait>canvas{opacity:0}#mon.wait::before{content:"";position:absolute;left:50%;bottom:12%;width:56%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(#000c,#0000 68%);animation:glow 1s ease-in-out infinite}
+.ldb{display:block;width:min(56vw,220px);height:9px;margin-top:10px;border:1px solid #d9a441;border-radius:9px;background:#0009;overflow:hidden;transition:opacity .3s}.ldb b{display:block;height:100%;width:0;background:linear-gradient(#ffe9a8,#d98a2a);transition:width .25s}#title.ok .ldb{opacity:0}#title:not(.ok) span{animation:none}
 </style>
 <script>
 {
@@ -1505,6 +1530,8 @@ function bossPic(n){
 }
 const BK={orc:'o',goblin:'g',golem:'l',raider:'r',demon:'s',angel:'a',cave:'c',undead:'u',dragon:'d',deep:'k',mech:'m',house:'h',vamp:'v'};
 /* 큰 보스 차례에 그림이 늦게 뜨지 않게 같은 지역에 들어오면 미리 받음 */
+/* 이 보스가 쓰는 그림들 */
+function imgsB(k,t){preB(k);const n=BK[k];if(!n||!BP[n])return[];return(t<2&&MP[n+t]?MP[n+t].got:BP[n].got)||[]}
 function preB(k){const n=BK[k];if(!n||BP[n].got)return;if(MP[n+0])for(const t of [0,1]){const o=MP[n+t];o.got=[...o.order.filter(q=>!o.mir?.[q]),'z'].map(q=>{const i=new Image();i.src=`img/b${n+t}${q}.webp`;return i})}if(n==='v')pup.pre();BP[n].got=[...Object.keys(BP[n]).filter(q=>Array.isArray(BP[n][q])&&q!=='order'),'z'].map(q=>{const i=new Image();i.src=`img/b${n}${q}.webp`;return i})}
 const ART={house:()=>bossPic('h'),
 slime(){
@@ -1749,7 +1776,7 @@ let tip='';
 const STEPS=[['먼저 구경해 보기',"칩은 걸지 말고 '안 걸고 보기만'을 눌러 보세요. 카드가 나올 때마다 설명이 나와요.",'deal'],
 ['점수 세어 보기','카드는 숫자를 더한 끝자리가 점수예요. 9에 가까운 쪽이 이겨요. 문제 세 개를 풀어 볼까요?','quizT','<button id="quizT" class="go">문제 풀기</button>'],
 ['직접 걸어 보기',"칩을 하나 고르고 '플레이어'를 누른 다음 '카드 받기'를 눌러 보세요. 플레이어 카드는 손가락으로 밀어서 열 수 있어요. 이기면 건 만큼 따요.",'sP'],
-['칩 쌓고 빼기',"같은 자리를 여러 번 누르면 칩이 쌓여요. 뱅커를 두 번 누른 다음 '한 번 취소'를 눌러 보세요.",'sB'],
+['칩 쌓고 빼기',"같은 자리를 여러 번 누르면 칩이 쌓여요. 뱅커를 두 번 누른 다음 '취소'를 눌러 보세요.",'sB'],
 ['뱅커에 걸어 보기',"이번에는 뱅커에 걸고 '카드 받기'를 눌러 보세요. 뱅커는 조금 더 자주 이기는 대신, 딴 돈에서 5%를 떼요.",'sB'],
 ['작은 칸 걸어 보기','페어와 보너스 칸은 잘 안 나오지만 배당이 커요. 페어나 보너스 칸에 하나 걸고 카드를 받아 보세요. 잃어도 괜찮아요, 연습이니까요!','sPP'],
 ['그림 보기',"'그림 보기'를 눌러 지금까지 나온 결과를 확인해 보세요. 다 보면 닫기를 눌러요.",'openRoad']],LS=STEPS.length;
@@ -1767,8 +1794,8 @@ const HINTS=[['go',()=>1,'첫 보스전이에요!','이기면 <b>딴 돈만큼</
 ['adv',()=>S.n>=1,'얼마를 걸지 모르겠나요?','<b>AI 추천</b>을 누르면 그림판을 읽고 쪽과 금액을 골라 줘요. 옆의 버튼으로 안전, 보통, 공격을 바꿀 수 있어요. 이기는 쪽을 맞히는 건 아니에요.','adv'],
 ['watch',()=>S.n>=2,'잠깐 쉬어 가기',"칩을 안 걸고 '보기만'을 누르면 돈을 안 잃고 넘길 수 있어요. 횟수가 정해져 있고, 다 쓴 다음에도 쉬면 보스가 체력을 회복하거나 돈을 뺏어 가요.",'deal'],
 ['ult',()=>S.ult>=100&&!S.uon,'궁극기가 가득 찼어요','누르면 바로 쓸 수 있어요. 직업마다 효과가 달라요.','ult'],
-['item',()=>Object.values(S.inv).some(Boolean),'소모품을 얻었어요','상점과 가방을 열어서 싸움 중에 쓸 수 있어요. 큰 보스에게 아껴 두면 좋아요.','openShop'],
-['shop',()=>S.b>=1&&S.coin>=20,'전리품을 써 보세요','전리품으로 무기, 갑옷, 강화를 살 수 있어요. 져서 처음부터 다시 해도 그대로 남아요.','openShop'],
+['item',()=>Object.values(S.inv).some(Boolean),'소모품을 얻었어요','<b>더 보기</b>에서 상점과 가방을 열면 싸움 중에 쓸 수 있어요. 큰 보스에게 아껴 두면 좋아요.','openShop'],
+['shop',()=>S.b>=1&&S.coin>=20,'전리품을 써 보세요','<b>더 보기</b>에서 상점을 열면 전리품으로 무기, 갑옷, 강화를 살 수 있어요. 져서 처음부터 다시 해도 그대로 남아요.','openShop'],
 ['side',()=>S.n>=4&&S.b>=1,'작은 칸도 있어요','페어와 보너스는 잘 안 나오지만, 맞으면 딴 돈이 그대로 보스 피해가 돼요.','sPP']];
 const hintNow=()=>busy||place!=='fight'||S.inf||!S.hn?null:HINTS.find(h=>!S.hn.includes(h[0])&&h[1]());
 /* 추천은 공개된 확률과 남은 돈만으로 계산. 다음 카드는 전혀 참고하지 않음 */
@@ -1780,13 +1807,22 @@ function recs(){
 }
 /* 안내가 가리키는 곳이 아래 고정 줄에 가려져 있으면 보이게 올림. 안내가 바뀔 때 한 번만 */
 let ptK='';
+/* 전투가 스크롤 없이 한 화면에 들어가게 함. 너무 낮은 화면(가로로 눕힌 폰)이나 초보자 연습은 예전처럼 스크롤 */
+let tight=0;
+function fitView(){
+  const e=document.documentElement,on=place==='fight'&&!easy()&&innerHeight>=(innerHeight>innerWidth?600:640)&&tight!==innerWidth+'x'+innerHeight,was=e.classList.contains('onev');
+  e.classList.toggle('onev',on);document.body.style.setProperty('--dock',$('dock').offsetHeight+'px');if(!on)return;if(!was)scrollTo(0,0);
+  /* 글자를 크게 쓰는 기기에서 넘치면 스크롤로 되돌림 */
+  const t=document.querySelector('.table');if(t.scrollHeight>t.clientHeight+6||$('stand').offsetHeight<165){tight=innerWidth+'x'+innerHeight;e.classList.remove('onev')}
+}
+addEventListener('resize',()=>{if(place==='fight')fitView()});
 function drawCoach(){
-  drawCoach0();const h=$('dock').offsetHeight;document.body.style.setProperty('--dock',h+'px');
+  drawCoach0();fitView();
   const e=document.querySelector('.point'),k=e?e.id+S.step+S.mode:'';if(busy||k===ptK)return;ptK=k;if(!e||place!=='fight'||e.closest('#dock'))return;
   setTimeout(()=>{const q=e.getBoundingClientRect(),d=$('dock').offsetHeight;if(!busy&&q.bottom>innerHeight-d-6)scrollBy({top:q.bottom-(innerHeight-d-14),behavior:'smooth'});else if(!busy&&q.top<8)scrollBy({top:q.top-20,behavior:'smooth'})},120);
 }
 function drawCoach0(){
-  const c=$('coach');document.querySelectorAll('.point').forEach(e=>e.classList.remove('point'));if(!easy()){const h=hintNow();c.hidden=!h;if(h){c.innerHTML=`<header><strong>${h[2]}</strong><button id="hintO">안내 그만 보기</button></header><p>${h[3]}</p><button class="go" id="hintK">알겠어요</button>`;$(h[4])?.classList.add('point')}return}c.hidden=false;
+  const c=$('coach');document.querySelectorAll('.point').forEach(e=>e.classList.remove('point'));if(!easy()){const h=hintNow();c.hidden=!h;if(h){c.innerHTML=`<header><strong>${h[2]}</strong><button id="hintO">안내 그만 보기</button></header><p>${h[3]}</p><button class="go" id="hintK">알겠어요</button>`;$(h[4]==='openShop'?'moreB':h[4])?.classList.add('point')}return}c.hidden=false;
   const t=tip&&!busy?`<p class="tip">${tip}</p>`:'';
   if(S.step<LS){
     const [h,p,id0,btn='']=STEPS[S.step],id=S.step===3&&total()>0&&S.stack.length>1?'undo':S.step===4&&S.stack.some(x=>x[0]==='B')||S.step===2&&S.stack.length||S.step===5&&S.stack.some(x=>SIDE.includes(x[0]))?'deal':id0;
@@ -1838,7 +1874,9 @@ function drawMon(){
   const key=S.mode+(easy()?'':S.b+boss().k+S.ng);if(key===monKey)return;monKey=key;
   const o=easy()?{k:'slime',t:1,name:'연습용 말랑이'}:boss(),m=$('mon');
   if(!easy()&&S.dex[dexKey(o)]===undefined)S.dex[dexKey(o)]=0;
-  $('scene').innerHTML=sceneSvg(o.k);bgFx.set(o.k);preB(o.k);if(!easy()&&S.line){const q=S.line[S.b+3-S.b%3];if(q&&o.t)bgFx.pre(q)}document.documentElement.style.setProperty('--tc',TC[o.k]||'#17605f');m.innerHTML=monSvg(o.k,o.t);m.dataset.k=o.k+o.t;m.setAttribute('aria-label',o.name);act('in');pup.scan();track();
+  $('scene').innerHTML=sceneSvg(o.k);bgFx.set(o.k);preB(o.k);if(!easy()&&S.line){const q=S.line[S.b+3-S.b%3];if(q&&o.t){bgFx.pre(q);setTimeout(()=>preB(q),2500)}}document.documentElement.style.setProperty('--tc',TC[o.k]||'#17605f');m.innerHTML=monSvg(o.k,o.t);m.dataset.k=o.k+o.t;m.setAttribute('aria-label',o.name);act('in');
+  /* 그림 조각이 따로따로 뜨지 않게, 다 받은 뒤에 한꺼번에 나타남 */
+  const im=easy()?[]:imgsB(o.k,o.t).filter(i=>!i.complete);m.classList.toggle('wait',!!im.length);if(im.length)Promise.race([Promise.all(im.map(i=>new Promise(y=>{i.addEventListener('load',y,{once:true});i.addEventListener('error',y,{once:true})}))),new Promise(y=>setTimeout(y,4000))]).then(()=>{if(monKey!==key)return;m.classList.remove('wait');if(m.dataset.a==='idle'||m.dataset.a==='in')act('in')});pup.scan();track();
 }
 let actT=0;
 /* 지역마다 테이블 색 */
@@ -2031,7 +2069,7 @@ function draw(){
   const none=!S.stack.length;
   $('deal').disabled=busy;$('deal').textContent=busy?'진행 중':none?'안 걸고 보기만':'카드 받기';$('deal').className=none&&!busy?'watch':'';
   $('dock').hidden=place!=='fight';$('dock').className='dock'+(easy()?' solo':'');$('adv').disabled=busy;$('advS').disabled=busy;$('advS').innerHTML=`<small>방식</small>${ADV[S.adv||'mid'][0]}`;if(!S.stack.length)advOn=false;$('adv').classList.toggle('on',advOn);$('openLed').hidden=easy();$('openLed').disabled=busy;drawAsk();
-  {const u=$('ult'),q=ULT[S.cls],n=S.ult||0;u.hidden=easy()||!q;if(q){u.style.setProperty('--u',n+'%');u.className=S.uon?'on':n>=100?'full':'';u.disabled=busy||S.uon||n<100;u.innerHTML=`<b>${q[0]}</b>${S.uon?'발동 중! ':n>=100?'지금 쓸 수 있어요! ':n+'% · '}${q[1]}${S.cls==='archer'?`<em>조준 ${'●'.repeat(S.aim||0)}${'○'.repeat(3-(S.aim||0))}</em>`:S.cls==='fighter'?`<em>투지 ${'●'.repeat(S.grit||0)}${'○'.repeat(4-(S.grit||0))}</em>`:S.cls==='gambler'&&S.win>1?`<em>${S.win}연승</em>`:''}`}
+  {const u=$('ult'),q=ULT[S.cls],n=S.ult||0;u.hidden=easy()||!q;if(q){u.style.setProperty('--u',n+'%');u.className=S.uon?'on':n>=100?'full':'';u.disabled=busy||S.uon;u.setAttribute('aria-label',`궁극기 ${q[0]} ${n}%`);u.innerHTML=`<b>${S.uon?'발동 중':'궁극기'}</b>${S.uon?'':n>=100?'사용!':n+'%'}${S.cls==='archer'&&S.aim?`<em>${'●'.repeat(S.aim)}${'○'.repeat(Math.max(0,3-S.aim))}</em>`:S.cls==='fighter'&&S.grit?`<em>${'●'.repeat(S.grit)}${'○'.repeat(Math.max(0,4-S.grit))}</em>`:S.cls==='gambler'&&S.win>1?`<em>${S.win}연승</em>`:''}`}
     if(!busy&&none&&!easy())$('deal').textContent=S.wt>0?`보기만 (${S.wt}번 남음)`:S.hp<boss().hp?'보기만 (보스가 회복해요)':'보기만 (돈을 뺏겨요)'}
   if(!busy)$('undo').disabled=$('clear').disabled=none;
   const lt=S.last?S.last.reduce((a,x)=>a+x[1],0):0;
@@ -2144,7 +2182,7 @@ function doomSnd(t){hiss(t,.5,.9,'bandpass',4200,500,.9,fx,.01);hiss(t+.12,.45,.
 function slamSnd(t){ping(t,.7,1,95,28,'sine',fx);hiss(t,.35,.9,'lowpass',1400,120,.8,fx,.002)}
 function defeat(quiet){
   const f=$('fall'),later=(t,g)=>fallT.push(setTimeout(g,t)),e=easy();
-  for(const id of ['rs','set','shop','book'])if(!$(id).hidden)shut();
+  for(const id of ['rs','set','shop','book','led','more'])if(!$(id).hidden)shut();
   const end=()=>{
     fallT.forEach(clearTimeout);fallT=[];f.onclick=null;f.className=quiet?'end':'end show';document.body.classList.remove('dead');
     f.innerHTML=`<div class="fbg" aria-hidden="true">${sceneSvg(e?'slime':boss().k).replace(/skyG/g,'skyGf')}</div><div class="who">${mini(e?{k:'slime',t:1}:boss(),'taunt').replace(/(id="|url\(#)(g\dm)\b/g,'$1$2f')}</div><h2>패배</h2>${e?'<q>다음엔 이길 수 있을 거야!</q>':`<q>${voice().gloat}</q>`}<p>${e?`${S.n}판째에서 돈을 모두 잃었어요.<br>한 번에 조금씩 걸면 더 오래 할 수 있어요.`:S.inf?`무한 모드 <b>${S.b+1}층</b>에서 ${boss().name}에게 졌어요.<br>최고 기록은 <b>${S.infB}층</b>이에요.<br>가장 많았던 돈 ${won(Math.max(S.top||0,S.bal))}`:S.pact?`<b>${PACT[S.pact-1][0]}</b>을 지키지 못했어요.<br>${boss().r===4?'마지막 판':boss().r+1+'지역'}에서 ${boss().name}에게 졌어요.<br>맡겨 둔 모험과 장비는 그대로 돌려받아요.`:`${S.ng?S.ng+1+'회차 ':''}${boss().r+1}지역 ${boss().name}에게 졌어요.<br>${won(Math.max(startBal(),S.ck[boss().r]||0))}으로 ${boss().r===4?'마지막 판':boss().r+1+'지역 첫 보스'}부터 다시 해요.<br>장비, 전리품, 유물은 그대로예요.`}</p><div class="btns"><button class="main" id="reS">${e?'1만원으로 다시 도전':S.pact?'다시 서명하기':'다시 도전하기'}</button><button class="sub" id="homeS">로비로</button>${!e&&!S.inf&&!S.pact&&boss().r?'<button class="sub alt" id="newS">1지역부터 새로 하기</button>':''}</div>`;
@@ -2221,7 +2259,7 @@ async function deal(){try{await deal0()}catch(e){console.error(e);if(busy)unstic
 /* 결과는 판을 시작할 때 이미 저장돼 있어서, 연출만 건너뛰고 이어 감 */
 function unstick(){busy=false;mood('');for(const id of ['sq','boom'])$(id).hidden=true;draw();drawRoads();setTimeout(()=>{if(!busy)check()},150)}
 /* 화면은 저절로 움직이지 않음. 카드가 아예 안 보이는 곳까지 내려가 있을 때만 한 번에 올림 */
-const seeTable=()=>{const q=document.querySelector('.hands').getBoundingClientRect();if(q.top<-20||q.bottom>innerHeight-$('dock').offsetHeight+10)scrollTo(0,Math.max(0,$('stand').getBoundingClientRect().top+scrollY-8))};
+const seeTable=()=>{if(document.documentElement.classList.contains('onev'))return;const q=document.querySelector('.hands').getBoundingClientRect();if(q.top<-20||q.bottom>innerHeight-$('dock').offsetHeight+10)scrollTo(0,Math.max(0,$('stand').getBoundingClientRect().top+scrollY-8))};
 async function deal0(){
   if(busy||total()>S.bal||check())return;
   if(!easy()&&total()){
@@ -2322,7 +2360,7 @@ function start(d){
   if(S.hn===null&&!S.last0&&!S.beat&&!S.deaths&&!S.n)S.hn=[];
   if(S.hp>boss().hp)S.hp=boss().hp;S.wt=Math.min(S.wt??5,wmax(boss()));
   if(!easy())say(intro());
-  place='title';$('title').hidden=false;$('inn').hidden=true;$('lobby').hidden=false;document.body.classList.add('inLobby');draw();
+  place='title';$('title').hidden=false;$('inn').hidden=true;$('lobby').hidden=false;document.body.classList.add('inLobby');draw();bootLoad();
   draw();
 }
 $('bets').onclick=e=>{
@@ -2356,15 +2394,17 @@ $('mv').oninput=e=>{S.mv=+e.target.value;S.mus=S.mv>0;vol();if(A)pump();save();d
 $('sv').oninput=e=>{S.sv=+e.target.value;S.sfx=S.sv>0;vol();save();draw()};
 $('sv').onchange=()=>snd(chipPut);
 let from=null;
-const shut=()=>{const seenRoad=!$('rs').hidden,wasShop=!$('shop').hidden;for(const id of ['rs','set','shop','book','led'])$(id).hidden=true;from?.focus({preventScroll:true});from=null;if(wasShop&&!busy)check(true);if(seenRoad&&easy()&&S.step===LS-1&&!busy)passStep()};
-const sheetOpen=(id,b)=>{if(id==='set')drawSave();from=b;$(id).hidden=false;$(id).querySelector('[data-close]').focus({preventScroll:true})};
+const shut0=()=>{const seenRoad=!$('rs').hidden,wasShop=!$('shop').hidden;for(const id of ['rs','set','shop','book','led','more'])$(id).hidden=true;from?.focus({preventScroll:true});from=null;if(wasShop&&!busy)check(true);if(seenRoad&&easy()&&S.step===LS-1&&!busy)passStep()};
+const shut=()=>{shut0()};
+const sheetOpen=(id,b)=>{if(id!=='more')$('more').hidden=true;if(id==='set')drawSave();from=b;$(id).hidden=false;$(id).querySelector('[data-close]').focus({preventScroll:true})};
 $('openSet').onclick=e=>sheetOpen('set',e.currentTarget);
 $('openRoad').onclick=e=>{sheetOpen('rs',e.currentTarget);if(!busy)drawRoads();else scrollRoads()};
 $('openLed').onclick=e=>{if(busy)return;drawLed();sheetOpen('led',e.currentTarget)};$('lled').onclick=e=>{drawLed();sheetOpen('led',e.currentTarget)};
 $('ledIn').onclick=e=>{const t=e.target.closest('[data-t]');if(t){ledTab=t.dataset.t;drawLed()}};
 $('adv').onclick=putAdv;$('advS').onclick=()=>{if(busy)return;const l=Object.keys(ADV);S.adv=l[(l.indexOf(S.adv||'mid')+1)%l.length];snd(chipPut);if(advOn)putAdv();else{save();draw();info(`추천 방식: ${ADV[S.adv][0]} · ${{safe:'작게, 플레이어와 뱅커만 걸어요',mid:'그림이 뚜렷하면 보너스도 걸어요',bold:'크게, 보너스와 페어도 자주 걸어요'}[S.adv]}`)}};
 for(const id of ['ask1','ask2'])$(id).onclick=e=>{const t=e.target.closest('[data-a]');if(!t||busy)return;if($('rs').hidden)sheetOpen('rs',$('openRoad'));foresee(t.dataset.a)};
-for(const id of ['rs','set','shop','book','led'])$(id).onclick=e=>{if(e.target===$(id)||e.target.closest('[data-close]'))shut()};
+$('moreB').onclick=e=>sheetOpen('more',e.currentTarget);
+for(const id of ['rs','set','shop','book','led','more'])$(id).onclick=e=>{if(e.target===$(id)||e.target.closest('[data-close]'))shut()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&from)shut()});
 let arm=0;
 const restart=()=>{if(S.pact&&!easy()){endPact();toLobby();return}S.wsAll=0;Object.assign(S,game(S.mode));monKey='';tip='';save();clearHands();mood('smile');draw();drawRoads();if(!easy()&&place==='fight'){toLobby();return}easy()?say(won(S.bal)+'으로 새로 시작해요'):say(intro(),false,won(S.bal)+'으로 새로 시작해요')};
@@ -2731,6 +2771,7 @@ function relic(nr){
 }
 /* 궁극기 발동 */
 $('ult').onclick=()=>{
+  if(!busy&&!S.uon&&(S.ult||0)<100&&ULT[S.cls]){const q=ULT[S.cls];info(`${q[0]} (${S.ult||0}%): ${q[1]}${S.cls==='archer'?` · 조준 ${S.aim||0}/3`:S.cls==='fighter'?` · 투지 ${S.grit||0}/4`:''}`);return}
   if(busy||easy()||S.uon||(S.ult||0)<100||!S.cls)return;
   const c=S.cls;let made='';S.ult=0;S.uon=c==='cleric'?2:true;if(c==='gambler')S.win+=2;if(c==='fighter')S.grit=4;if((c==='cleric'||c==='warrior')&&S.eff){S.eff=null;S.cd=gap(boss())}
   if(c==='alchemist'){const l=brew(2);made=l.length?l.map(k=>USE[k][0]).join(', ')+' 완성! ':''}
@@ -2877,19 +2918,31 @@ function drawLobby(){
   if(S.inf){if(!lost&&!down)$('lgo1').textContent='무한 모드 이어하기';$('lgo2').textContent=`${S.b+1}층 · ${o.name}`+(down?' 처치 완료':'');return}
   $('lgo2').textContent=(S.pact?`${S.pact}번째 계약 · `:S.ng?`${S.ng+1}회차 · `:'')+(down?`${o.name} 처치 완료`:o.r===4?`마지막 판 · ${o.name}`:`${o.r+1}지역 ${o.rn} · ${o.name}`);
 }
+const veil=()=>{let v=$('veil');if(!v){v=document.createElement('div');v.id='veil';document.body.append(v)}v.animate([{opacity:1},{opacity:1,offset:.25},{opacity:0}],{duration:420,easing:'ease-out'})};
+addEventListener('contextmenu',e=>{if(!e.target.closest('textarea,input'))e.preventDefault()});
+for(const k of ['gesturestart','gesturechange'])document.addEventListener(k,e=>e.preventDefault(),{passive:false});
 function toLobby(){
-  if(busy)return;for(const id of ['rs','set','shop','book'])if(!$(id).hidden)shut();
-  $('ov').hidden=true;if(easy())swap('normal');place='lobby';$('title').hidden=true;$('inn').hidden=false;$('lobby').hidden=false;document.body.classList.add('inLobby');
+  if(busy)return;for(const id of ['rs','set','shop','book','led','more'])if(!$(id).hidden)shut();
+  veil();$('ov').hidden=true;if(easy())swap('normal');place='lobby';$('title').hidden=true;$('inn').hidden=false;$('lobby').hidden=false;document.body.classList.add('inLobby');
   draw();if(A)track();lobFx.go();$('lgo').focus({preventScroll:true});
 }
 function toFight(m){
   if(m==='normal'){const n=easy()?S.other:S;if(!n||!n.cls){if(easy())swap('normal');choose();return}}
-  place='fight';$('lobby').hidden=true;document.body.classList.remove('inLobby');scrollTo(0,0);swap(m);draw();if(A)track();act('in');
+  veil();place='fight';$('lobby').hidden=true;document.body.classList.remove('inLobby');scrollTo(0,0);swap(m);draw();if(A)track();act('in');
   if(m==='easy'){if(S.step<LS)tutor(0);else check(true);return}
   say(intro());if(moved7){moved7=false;say('새 적들이 몰려왔다!',false,'싸움은 처음부터, 장비와 전리품은 그대로예요')}
   if(check(true))return;const full=!S.n&&S.hp===boss().hp;if(full&&boss().t===2)entrance();else if(full&&!boss().t)enterLand();else snd(roarSnd,.3);
 }
-$('title').onclick=()=>{toLobby();snd(cardSlap)};
+/* 첫 화면에서 로비와 이번 싸움에 쓸 그림을 미리 받음. 늦으면 7초 뒤에 그냥 시작 */
+const boot={want:false,ok:false,keep:[]};
+function bootLoad(){
+  if(boot.on)return;boot.on=true;
+  const c=S.gcls||S.last0||'warrior',o=boss(),U='lsky lfi lba lan lt1 lt2 i_shop i_book i_dex i_ach i_easy i_leg u_chips u_felt u_iron u_rail u_paper u_pp u_pb u_pt u_pn u_pw u_pr u_gemp u_gemb u_gemt u_back'.split(' ').concat('hs_'+c,easy()?[]:['w_'+o.k,'wm_'+o.k]);
+  let n=0,all=1;const step=()=>{const p=Math.min(100,Math.round(n/all*100));$('ldP').style.width=p+'%';if(!boot.ok)$('ldT').textContent=boot.want?`곧 시작해요 ${p}%`:`불러오는 중 ${p}%`;if(n>=all)done()},one=i=>{all++;const f=()=>{n++;step()};i.complete?f():(i.addEventListener('load',f,{once:true}),i.addEventListener('error',f,{once:true}))};
+  const done=()=>{if(boot.ok)return;boot.ok=true;$('title').classList.add('ok');$('ldT').textContent='화면을 누르세요';dispatchEvent(new Event('mb-ready'));if(boot.want&&place==='title')toLobby()};boot.step=step;
+  for(const f of U){const i=new Image();i.src=`img/${f}.webp`;boot.keep.push(i);one(i)}if(!easy())for(const i of imgsB(o.k,o.t))one(i);n++;step();setTimeout(done,7000);
+}
+$('title').onclick=()=>{snd(cardSlap);if(boot.ok)toLobby();else{boot.want=true;boot.step()}};
 $('goLobby').onclick=toLobby;
 $('lgo').onclick=()=>toFight('normal');
 $('linf').onclick=()=>{
@@ -3506,7 +3559,8 @@ hot?.ready?hot.ready(start):start(hot?.data);
   const close=()=>{h.hidden=true;try{localStorage.setItem('mb-add',Date.now())}catch{}};
   const show=(html,go)=>{h.innerHTML=html;h.hidden=false;h.onclick=e=>{if(e.target.closest('.no'))close();if(e.target.closest('.go'))go()}};
   const later='<button class="no">그냥 할래요</button>';
-  if('serviceWorker' in navigator&&!inapp)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  /* 첫 화면 그림을 다 받은 뒤에 나머지를 저장하기 시작 */
+  if('serviceWorker' in navigator&&!inapp){let d=0;const go=()=>{if(!d++)navigator.serviceWorker.register('sw.js').catch(()=>{})};addEventListener('mb-ready',()=>setTimeout(go,3000));setTimeout(go,15000)}
   if(!app&&Date.now()-seen>864e5*3){
     if(kakao)show(`<b>${ios?'Safari':'인터넷 앱'}에서 열어 주세요</b><p>카톡 안에서는 홈 화면에 추가할 수 없고, 저장도 따로 돼요.</p><div>${later}<button class="go">${ios?'Safari로':'밖에서'} 열기</button></div>`,()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)});
     else if(inapp)show(`<b>${ios?'Safari':'Chrome'}에서 열어 주세요</b><p>이 앱 안에서는 홈 화면에 추가할 수 없어요. 메뉴에서 '${ios?'Safari로 열기':'다른 브라우저로 열기'}'를 눌러 주세요.</p><div>${later}</div>`);
